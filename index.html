@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RONALD RONNEX TECHS</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#111;transition:.3s}
+body.dark{background:#0a0a0a;color:#fff}
+/* ===== INTRO - FASTER ===== */
+#splash{position:fixed;inset:0;background:#020a18;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;text-align:center;padding:20px}
+#splash h1{font-size:52px;margin:0;line-height:1.1}#splash h1 span{color:#00e5ff;text-shadow:0 0 20px #00e5ff}
+#introHi{font-size:32px;color:#00e5ff;font-weight:900}
+#introWelcome{font-size:22px;letter-spacing:2px}
+#introQuote{font-size:26px;font-weight:900;color:#fff;background:#0b2a4a;border:2px solid #00e5ff;padding:16px 20px;border-radius:16px;box-shadow:0 0 30px #00e5ff;display:none;margin-top:16px}
+#loadWrap{width:280px;height:10px;background:#222;border-radius:20px;overflow:hidden;margin-top:20px;display:none}
+#loadBar{height:100%;width:0;background:#00e5ff;box-shadow:0 0 15px #00e5ff}
+#loadText{margin-top:8px}
+#pleaseWait{display:none;text-align:center}
+/* LOGO BIGGER - 180px NOW! */
+#pleaseWait img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:4px solid #00e5ff;box-shadow:0 0 40px #00e5ff,0 0 80px #00a8cc;background:#fff}
+#pleaseWait h2{font-size:28px;letter-spacing:2px}
+#skipBtn{margin-top:18px;background:transparent;color:#aaa;border:1px solid #444;padding:8px 18px;border-radius:20px;cursor:pointer}
+/* ===== HEADER - NEON BLUE GLOW - ONCE ===== */
+.header{position:sticky;top:0;background:#0b2a4a;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:100;box-shadow:0 0 25px #00e5ff,0 0 50px #00a8cc;border-bottom:2px solid #00e5ff;animation:glowOnce 2s ease forwards}
+@keyframes glowOnce{0%{box-shadow:0 0 0 #00e5ff}100%{box-shadow:0 0 25px #00e5ff,0 0 50px #00a8cc}}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:#fff}.logo span{color:#00e5ff}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #00e5ff;background:#fff}
+.header a{color:#fff;text-decoration:none;margin-left:12px;font-weight:700;font-size:14px}
+.dark-btn{border:2px solid #00e5ff;background:#fff;color:#0b2a4a;padding:7px 14px;border-radius:20px;font-weight:900;cursor:pointer}
+.menu-btn{background:#00a8cc;color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer;font-size:18px}
+#sideNav{position:fixed;top:0;right:-300px;width:280px;height:100%;background:#0b2a4a;color:#fff;z-index:1000;padding:20px;transition:.4s}
+#sideNav.open{right:0}
+#sideNav a{display:block;color:#fff;text-decoration:none;padding:12px;border-bottom:1px solid #1a3a5a;font-weight:700}
+#sideNav .close{float:right;background:#fff;color:#0b2a4a;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:900}
+.hero{padding:50px 16px 30px;text-align:center;background:linear-gradient(180deg,#eaf9ff,#fff)}body.dark .hero{background:linear-gradient(180deg,#0b2a4a,#111)}
+.hero h1{font-size:44px;margin:10px 0;color:#0b2a4a;min-height:110px}body.dark .hero h1{color:#fff}.hero h1 span{color:#00a8cc}
+.typing-box{font-size:22px;font-weight:800;min-height:32px}#typed{color:#00a8cc;border-right:4px solid #00a8cc}
+.btn{display:inline-block;padding:14px 28px;border-radius:30px;font-weight:900;text-decoration:none;margin:8px 6px;cursor:pointer;border:none}
+.btn-blue{background:#0b2a4a;color:#fff}.btn-aqua{background:#00a8cc;color:#fff}
+.section{max-width:900px;margin:auto;padding:28px 16px}.section h2{text-align:center;font-size:30px;color:#0b2a4a}body.dark .section h2{color:#00e5ff}.section p.sub{text-align:center;color:#666}
+.card{background:#f8f9fa;border:1px solid #e8eef2;border-radius:18px;padding:18px;margin-bottom:14px}body.dark .card{background:#1a1a1a;border-color:#333}
+.slider-wrap{position:relative;max-width:900px;margin:16px auto;overflow:hidden;border-radius:18px;border:3px solid #0b2a4a;background:#000}
+.slider{display:flex;transition:transform .6s}.slider img{width:100%;flex-shrink:0;height:360px;object-fit:cover}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.6);color:#fff;border:none;width:44px;height:44px;border-radius:50%;cursor:pointer}
+.prev{left:10px}.next{right:10px}.dots{text-align:center}.dot{display:inline-block;width:10px;height:10px;background:#ccc;border-radius:50%;margin:0 4px;cursor:pointer}.dot.active{background:#00a8cc}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:15px}body.dark input,body.dark textarea,body.dark select{background:#111;color:#fff;border-color:#444}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;width:100%;max-width:520px;border-radius:18px;padding:20px;max-height:90vh;overflow:auto;color:#111}body.dark .modal-box{background:#111;color:#fff}
+.footer{background:#0b2a4a;color:#fff;text-align:center;padding:22px 14px}.footer a{color:#00e5ff;text-decoration:none;font-weight:bold}
+.announce{background:#eaf9ff;border:2px dashed #00a8cc;padding:14px;border-radius:14px;margin:10px 0}body.dark .announce{background:#111}
+.badge{background:#e0f7ff;padding:6px 16px;border-radius:20px;font-weight:800;display:inline-block}
+@media(max-width:700px){.hero h1{font-size:30px;min-height:80px}.slider img{height:240px}#splash h1{font-size:32px}#pleaseWait img{width:150px;height:150px}}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div id="introHi">Hi</div>
+  <h1 id="introMain" style="display:none">WELCOME TO<br><br><span>RONALD RONNEX TECHS</span></h1>
+  <br>
+  <br>
+  <div id="introQuote">“ TECHNOLOGY ITSELF IS ENOUGH ”</div>
+  <div id="loadWrap"><div id="loadBar"></div></div>
+  <p id="loadText"></p>
+  <div id="pleaseWait">
+    <!-- YOUR LOGO BIGGER - PUT logo.png IN SAME FOLDER -->
+    <img src="IMG_E3469.JPG">
+    <h2 style="margin:12px 0 0">PLEASE WAIT...</h2>
+    <p style="color:#aaa">Loading RONALD RONNEX TECHS...</p>
+  </div>
+  <button id="skipBtn" onclick="finishIntro()">SKIP INTRO →</button>
+</div>
+
+<div class="header">
+  <div class="logo"><img src="IMG_E3469.JPG">RONALD RONNEX <span>TECHS</span></div>
+  <div><a href="#about">About</a><a href="#photos">Photos</a><a href="#work">Work</a><button class="dark-btn" onclick="toggleDark()">🌙 Dark</button><button class="menu-btn" onclick="openSide()">☰</button></div>
+</div>
+
+<div id="sideNav">
+  <button class="close" onclick="closeSide()">X</button>
+  <h3>RONALD RONNEX TECHS</h3>
+  <a href="#about" onclick="closeSide()"> Home</a>
+  <a href="#photos" onclick="closeSide()">My Photos</a>
+  <a href="#work" onclick="closeSide()">💼 My Work</a>
+  <a href="#contact" onclick="closeSide()"> Contact</a>
+  <a href="#" onclick="openRegister();closeSide();return false">📝 Register / Start Project</a>
+  <a href="#" onclick="openAdminLogin();closeSide();return false">🔐 Admin Site</a>
+  <p style="color:#aaa;font-size:12px;margin-top:20px">WITH GOD'S HELP<br>Chitipa, Malawi</p>
+</div>
+
+<div class="hero">
+  <h1><span id="h1typed"></span></h1>
+  <p style="color:#555;max-width:600px;margin:auto;line-height:1.6">Professional Software Developer from Chitipa, Malawi.<br>Building clean, fast and professional systems for schools and businesses.</p>
+  <div class="typing-box">I Build <span id="typed"></span></div>
+  <a class="btn btn-blue" href="#work">VIEW MY WORK →</a>
+  <button class="btn btn-aqua" onclick="openRegister()">START A PROJECT →</button>
+</div>
+
+<div class="section"><h2>ANNOUNCEMENTS</h2><div id="announceList"><div class="announce"><b>Welcome!</b><br>Welcome to RONALD RONNEX TECHS. Register to start a project. With God's Help!</div></div></div>
+
+<div class="section" id="photos"><h2>WHO AM I</h2>
+<div class="slider-wrap"><div class="slider" id="slider">
+<img src="IMG_E3469.JPG">
+<img src="IMG_E3475.JPG">
+<img src="IMG_E3474.JPG">
+<img src="IMG_2031.JPG">
+<img src="IMG_2029.JPG">
+<img src="IMG_2028.JPG">
+<img src="IMG_2026.JPG">
+</div><button class="slider-btn prev" onclick="prevSlide()">◀</button><button class="slider-btn next" onclick="nextSlide()">▶</button></div>
+<div class="dots" id="dots"></div></div>
+
+<div class="section" id="about"><h2>About Me</h2>
+<div class="card"><p style="line-height:1.8">Hello, I am <b>Ronald Ronnex</b>from <b>📍Chitipa, Malawi</b> and Founder of <b>RONALD RONNEX TECHS</b>.</p><p style="line-height:1.8">I build professional, simple and reliable systems. My principle: <b>"Excellence, Honesty, Hard Work."</b></p></div>
+<div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff">🎤 LISTEN TO MY VOICE NOTE</p><audio controls style="width:100%"><source src="Alan_Walker_-_Alone(720p).mp3"></audio></div>
+</div>
+
+<div class="section" id="work"><h2>Selected Work</h2>
+<div class="card" style="text-align:center"><h3>🎓 SCHOOL EXAM PORTAL</h3><p style="font-size:40px">🚧</p><p style="font-weight:900;color:#00a8cc;font-size:22px">COMING SOON</p></div>
+<div class="card"><h3>💼 RONALD RONNEX TECHS - Personal Brand</h3><p style="color:#555;line-height:1.7">Intro animation, photo slider, dark mode, register system, admin dashboard, announcements, built with HTML, CSS and JavaScript only.</p></div>
+<div class="card" style="text-align:center"><h3>Your Project Could Be Next</h3><button class="btn btn-blue" onclick="openRegister()">START A PROJECT →</button></div>
+</div>
+
+<div class="section"><h2>📁 Files & Downloads</h2><div id="fileList" class="card"><p style="color:#888">No files yet. Admin will add files here.</p></div></div>
+
+<div class="section" id="contact"><h2>Contact</h2><p class="sub">Let's Work Together - Email Only</p>
+<div class="card" style="text-align:center"><p style="line-height:2.1">✉️ <b>Email:</b> ronaldmtafya6@gmail.com<br>📘 <b>Facebook:</b> RONALD RONNEX<br>📍 <b>Location:</b> Chitipa, Malawi</p>
+<input id="cName" placeholder="Your Name"><input id="cEmail" placeholder="Your Email"><textarea id="cMsg" rows="3" placeholder="Tell me about your project..."></textarea>
+<button class="btn btn-blue" style="width:100%" onclick="sendEmail()">SEND VIA EMAIL 📧</button></div></div>
+
+<div class="footer"><h3>RONALD RONNEX <span style="color:#00e5ff">TECHS</span></h3><p><i>"WITH GOD'S HELP"</i></p><p>© 2026 RONALD RONNEX TECHS • Chitipa, Malawi</p></div>
+
+<div class="modal" id="registerModal"><div class="modal-box">
+<h2>📝 Register - Start Project</h2><p style="color:#666">Register to start a project. You will wait for Ronald's approval.</p>
+<input id="regName" placeholder="Full Name"><input id="regPhone" placeholder="Phone Number"><input id="regEmail" placeholder="Email"><select id="regProject"><option>School Portal</option><option>Business Website</option><option>Personal Website</option><option>Other System</option></select><textarea id="regMsg" placeholder="Describe your project..."></textarea>
+<button class="btn btn-blue" style="width:100%" onclick="doRegister()">REGISTER</button>
+<p id="regStatus" style="text-align:center;font-weight:900;color:#00a8cc"></p>
+<button class="btn" style="width:100%;background:#eee" onclick="closeRegister()">Close</button>
+</div></div>
+
+<div class="modal" id="adminLoginModal"><div class="modal-box">
+<h2>🔐 Admin Login</h2><input type="password" id="adminPass" placeholder="Enter Admin Password">
+<button class="btn btn-blue" style="width:100%" onclick="checkAdmin()">LOGIN</button>
+<p style="font-size:12px;color:#888;text-align:center">Default password: <b>ronald123</b></p>
+<button class="btn" style="width:100%;background:#eee" onclick="closeAdminLogin()">Close</button>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="modal-box" style="max-width:700px">
+<h2>👑 Admin Dashboard - RONALD RONNEX</h2>
+<p><button class="btn btn-aqua" onclick="closeAdmin()">Logout / Close</button></p>
+<div class="card"><h3>📊 Dashboard</h3><p>Total Visitors: <b id="totalVisitors">0</b> | Pending: <b id="pendingCount">0</b> | Approved: <b id="approvedCount">0</b></p></div>
+<div class="card"><h3>⏳ Pending Visitors Waiting For Approval</h3><div id="pendingList"><p style="color:#888">No pending visitors yet.</p></div></div>
+<div class="card"><h3>✅ Approved Visitors</h3><div id="approvedList"><p style="color:#888">No approved yet.</p></div></div>
+<div class="card"><h3>📢 Write Announcement (Unlimited)</h3><input id="annTitle" placeholder="Announcement Title"><textarea id="annText" placeholder="Write announcement..."></textarea><button class="btn btn-blue" onclick="addAnnouncement()">POST ANNOUNCEMENT</button></div>
+<div class="card"><h3>📁 Add Files Through Admin</h3><input type="file" id="fileInput"><input id="fileName" placeholder="File name e.g. My Price List"><button class="btn btn-aqua" onclick="addFile()">ADD FILE</button><div id="adminFileList"></div></div>
+</div></div>
+
+<script>
+// ===== INTRO - FASTER - SAME STEPS - 12 SECONDS TOTAL =====
+let introDone=false;
+function finishIntro(){ if(introDone) return; introDone=true; document.getElementById('splash').style.display='none'; startH1(); }
+setTimeout(()=>{ document.getElementById('introHi').style.display='none'; document.getElementById('introMain').style.display='block'; },1500);
+setTimeout(()=>{ document.getElementById('introQuote').style.display='block'; },3500);
+setTimeout(()=>{
+  document.getElementById('introHi').style.display='none'; document.getElementById('introMain').style.display='none'; document.getElementById('introQuote').style.display='none';
+  document.getElementById('loadWrap').style.display='block';
+  let p=0; let li=setInterval(()=>{
+    p+=2; document.getElementById('loadBar').style.width=p+'%'; document.getElementById('loadText').textContent='LOADING... '+p+'%';
+    if(p>=100){ clearInterval(li); document.getElementById('loadWrap').style.display='none'; document.getElementById('loadText').style.display='none';
+      document.getElementById('pleaseWait').style.display='block';
+      setTimeout(finishIntro,2000);
+    }
+  },60); // 50 x 60ms = 3s loading, total intro ~12s
+},7000);
+
+// H1 - WRITE ONCE ONLY
+const h1Text="RONALD RONNEX TECHS"; let h1i=0, h1Started=false;
+function startH1(){ if(h1Started) return; h1Started=true; h1Type(); }
+function h1Type(){ if(h1i<=h1Text.length){ document.getElementById('h1typed').textContent=h1Text.substring(0,h1i); h1i++; setTimeout(h1Type,110); } }
+document.getElementById('skipBtn').addEventListener('click',()=>{ finishIntro(); });
+
+const words=["School Portals.","Business Websites.","Professional Systems.","Report Card Systems."]; let wi=0,ci=0,del=false;
+function type(){ const w=words[wi]; if(!del){ ci++; if(ci===w.length){ del=true; setTimeout(type,1500); return; } } else{ ci--; if(ci===0){ del=false; wi=(wi+1)%words.length; } } document.getElementById('typed').textContent=w.substring(0,ci); setTimeout(type,del?40:90); } type();
+
+let slideIdx=0; const slider=document.getElementById('slider');
+function buildDots(){ const d=document.getElementById('dots'); d.innerHTML=''; slider.querySelectorAll('img').forEach((_,i)=>{ const s=document.createElement('span'); s.className='dot'+(i===slideIdx?' active':''); s.onclick=()=>{ slideIdx=i; updateSlider(); }; d.appendChild(s); }); }
+function updateSlider(){ slider.style.transform=`translateX(-${slideIdx*100}%)`; buildDots(); }
+function nextSlide(){ slideIdx=(slideIdx+1)%slider.querySelectorAll('img').length; updateSlider(); }
+function prevSlide(){ slideIdx=(slideIdx-1+slider.querySelectorAll('img').length)%slider.querySelectorAll('img').length; updateSlider(); }
+setInterval(nextSlide,4000); buildDots();
+function toggleDark(){ document.body.classList.toggle('dark'); }
+function openSide(){ document.getElementById('sideNav').classList.add('open'); }
+function closeSide(){ document.getElementById('sideNav').classList.remove('open'); }
+function getUsers(){ return JSON.parse(localStorage.getItem('rrt_users')||'[]'); }
+function saveUsers(u){ localStorage.setItem('rrt_users',JSON.stringify(u)); }
+function openRegister(){ document.getElementById('registerModal').classList.add('open'); }
+function closeRegister(){ document.getElementById('registerModal').classList.remove('open'); }
+function doRegister(){
+  const name=document.getElementById('regName').value.trim(), phone=document.getElementById('regPhone').value.trim(), email=document.getElementById('regEmail').value.trim(), proj=document.getElementById('regProject').value, msg=document.getElementById('regMsg').value.trim();
+  if(!name||!email){ document.getElementById('regStatus').textContent='Please enter Name and Email'; return; }
+  let users=getUsers();
+  let found=users.find(u=>u.email.toLowerCase()===email.toLowerCase()||u.phone===phone);
+  if(found){ document.getElementById('regStatus').textContent='⚠️ ALREADY REGISTERED - '+found.name+' - Status: '+found.status.toUpperCase()+'. Please wait for approval.'; return; }
+  users.push({name,phone,email,project:proj,msg,status:'pending',date:new Date().toLocaleString()});
+  saveUsers(users);
+  document.getElementById('regStatus').textContent='✅ Registered! Please wait for Ronald approval.';
+  renderAdmin(); updateCounts();
+}
+function sendEmail(){ const n=document.getElementById('cName').value||'', e=document.getElementById('cEmail').value||'', m=document.getElementById('cMsg').value||''; window.location.href='mailto:ronaldmtafya6@gmail.com?subject=New Project from '+encodeURIComponent(n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\nMessage: '+m); }
+const ADMIN_PASSWORD="ronald123";
+function openAdminLogin(){ document.getElementById('adminLoginModal').classList.add('open'); }
+function closeAdminLogin(){ document.getElementById('adminLoginModal').classList.remove('open'); }
+function checkAdmin(){ if(document.getElementById('adminPass').value===ADMIN_PASSWORD){ closeAdminLogin(); document.getElementById('adminModal').classList.add('open'); renderAdmin(); } else alert('Wrong Password Bwana!'); }
+function closeAdmin(){ document.getElementById('adminModal').classList.remove('open'); }
+function getAnns(){ return JSON.parse(localStorage.getItem('rrt_anns')||'[]'); }
+function getFiles(){ return JSON.parse(localStorage.getItem('rrt_files')||'[]'); }
+function updateCounts(){ let u=getUsers(); document.getElementById('totalVisitors').textContent=u.length; document.getElementById('pendingCount').textContent=u.filter(x=>x.status==='pending').length; document.getElementById('approvedCount').textContent=u.filter(x=>x.status==='approved').length; }
+function renderAdmin(){
+  let users=getUsers(); updateCounts();
+  let pend=users.filter(u=>u.status==='pending'); let appr=users.filter(u=>u.status==='approved');
+  document.getElementById('pendingList').innerHTML=pend.length?pend.map(u=>`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:6px 0"><b>${u.name}</b> - ${u.email} - ${u.phone}<br>Project: ${u.project} - ${u.msg}<br><button onclick="approveUser('${u.email}')">✅ APPROVE</button> <button onclick="rejectUser('${u.email}')">❌ REJECT</button></div>`).join(''):'<p>No pending visitors.</p>';
+  document.getElementById('approvedList').innerHTML=appr.length?appr.map(u=>`<div>✅ ${u.name} - ${u.email} - ${u.project}</div>`).join(''):'<p>No approved yet.</p>';
+  renderAnns(); renderFiles();
+}
+function approveUser(email){ let u=getUsers(); u=u.map(x=>x.email===email?{...x,status:'approved'}:x); saveUsers(u); renderAdmin(); alert('Approved '+email); }
+function rejectUser(email){ let u=getUsers(); u=u.filter(x=>x.email!==email); saveUsers(u); renderAdmin(); }
+function addAnnouncement(){ const t=document.getElementById('annTitle').value.trim(), txt=document.getElementById('annText').value.trim(); if(!t||!txt) return alert('Write title and text'); let a=getAnns(); a.unshift({title:t,text:txt,date:new Date().toLocaleString()}); localStorage.setItem('rrt_anns',JSON.stringify(a)); document.getElementById('annTitle').value=''; document.getElementById('annText').value=''; renderAnns(); alert('Announcement Posted!'); }
+function renderAnns(){ let a=getAnns(); let box=document.getElementById('announceList'); if(!a.length) return; box.innerHTML=`<div class="announce"><b>Welcome!</b><br>Welcome to RONALD RONNEX TECHS. Register to start a project.</div>`+a.map(x=>`<div class="announce"><b>${x.title}</b> <span style="font-size:11px;color:#888">${x.date}</span><br>${x.text}</div>`).join(''); }
+function addFile(){ const f=document.getElementById('fileInput').files[0]; const n=document.getElementById('fileName').value||(f?f.name:'File'); if(!f) return alert('Choose a file first'); let reader=new FileReader(); reader.onload=e=>{ let files=getFiles(); files.push({name:n,data:e.target.result}); localStorage.setItem('rrt_files',JSON.stringify(files)); renderFiles(); alert('File Added!'); }; reader.readAsDataURL(f); }
+function renderFiles(){ let files=getFiles(); let box=document.getElementById('fileList'); let abox=document.getElementById('adminFileList'); let html=files.length?files.map((f,i)=>`<div>📄 <a href="${f.data}" download="${f.name}">${f.name}</a> <button onclick="deleteFile(${i})">Delete</button></div>`).join(''):'<p style="color:#888">No files yet.</p>'; if(box) box.innerHTML=html; if(abox) abox.innerHTML=html; }
+function deleteFile(i){ let f=getFiles(); f.splice(i,1); localStorage.setItem('rrt_files',JSON.stringify(f)); renderFiles(); }
+renderAnns(); renderFiles(); updateCounts();
+</script>
+</body>
+</html>
