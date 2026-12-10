@@ -6,13 +6,13 @@
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 html{scroll-behavior:smooth}
-body{margin:0;background-image: url('IMG_E3469');color:#111;overflow-x:hidden}
+body{margin:0;background-image: url('IMG_E3469.JPG');color:#111;overflow-x:hidden}
 body.dark{background:#0a0a0a;color:#fff}
 body.intro-lock{overflow:hidden!important;height:100vh;height:100dvh}
 #splash{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;background:#020a18;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;text-align:center;padding:16px;overflow:hidden}
 #splash h1{font-size:clamp(28px,8vw,52px);margin:0;line-height:1.1;max-width:95vw}
-#splash h1 span{color:#aqua;text-shadow:0 0 20px #16f716;font-family:russian}
-#introHi{font-size:clamp(90px,16vw,50px);color:green;font-weight:900;font-family:russian}
+#splash h1 span{color:aqua;text-shadow:0 0 20px #16f716;font-family:russian}
+#introHi{font-size:clamp(50px,16vw,90px);color:green;font-weight:900;font-family:russian}
 #introQuote{font-size:clamp(15px,4.5vw,26px);font-weight:900;color:#fff;background:#0b2a4a;font-family:russian;border:2px solid #00e5ff;padding:14px 16px;border-radius:16px;box-shadow:0 0 30px #00e5ff;display:none;margin-top:16px;max-width:92vw;line-height:1.4}
 #loadWrap{width:90%;max-width:280px;height:10px;background:#222;border-radius:20px;overflow:hidden;margin-top:20px;display:none}
 #loadBar{height:100%;width:0;background:#00e5ff;box-shadow:0 0 15px #00e5ff}
@@ -188,7 +188,7 @@ const h1Text="RONALD RONNEX MTAFYA TECHS"; let h1i=0, h1Started=false;
 function startH1(){ if(h1Started) return; h1Started=true; h1Type(); }
 function h1Type(){ if(h1i<=h1Text.length){ document.getElementById('h1typed').textContent=h1Text.substring(0,h1i); h1i++; setTimeout(h1Type,110); } }
 document.getElementById('skipBtn').addEventListener('click',()=>{ finishIntro(); });
-const words=["TECHNOLOGY ITSELF IS ENOUGH.","visit website@.","www.ronaldronnex.simdif.com.","ronaldmtafya6@gmail.com","REMEMBER TO BE MINDFUL🤔 OF WHO YOU ARE AND WHAT YOU DO"]; let wi=0,ci=0,del=false;
+const words=["TECHNOLOGY ITSELF IS ENOUGH.","visit my website@.","www.ronaldronnex.simdif.com.", "ronaldmtafya6@gmail.com","REMEMBER TO BE MINDFUL🤔 OF WHO YOU ARE AND WHAT YOU DO"]; let wi=0,ci=0,del=false;
 function type(){ const w=words[wi]; if(!del){ ci++; if(ci===w.length){ del=true; setTimeout(type,1500); return; } } else{ ci--; if(ci===0){ del=false; wi=(wi+1)%words.length; } } document.getElementById('typed').textContent=w.substring(0,ci); setTimeout(type,del?40:90); } type();
 
 // PHOTOS - AUTO FROM MY_PHOTOS LIST
