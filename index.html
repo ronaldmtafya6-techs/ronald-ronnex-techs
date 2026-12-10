@@ -95,7 +95,7 @@ audio{width:100%;max-width:100%}img{max-width:100%}
   
 <div class="hero">
   <h1><span id="h1typed"></span></h1>
-  <div class="header"><h1 style="color:white;font-family:russian;font-size:60px;text-align:center">RONALD RONNEX TECHS</h1></div>
+  <div class="header"><h1 style="color:white;font-family:russian;font-size:68px;text-align:center">RONALD RONNEX TECHS</h1></div>
   <p style="color:#555;max-width:600px;margin:auto;line-height:1.6">Professional Software Developer from Chitipa, Malawi.<br>Building clean, fast and professional systems for schools and businesses.</p>
   <div class="typing-box">WHAT I CAN BULID <span id="typed"></span></div>
   <a class="btn btn-blue" href="#work">VIEW MY WORK →</a>
@@ -183,7 +183,7 @@ const h1Text="RONALD RONNEX MTAFYA TECHS"; let h1i=0, h1Started=false;
 function startH1(){ if(h1Started) return; h1Started=true; h1Type(); }
 function h1Type(){ if(h1i<=h1Text.length){ document.getElementById('h1typed').textContent=h1Text.substring(0,h1i); h1i++; setTimeout(h1Type,110); } }
 document.getElementById('skipBtn').addEventListener('click',()=>{ finishIntro(); });
-const words=["School Portals.","Business Websites.","Professional Systems.","ronaldmtafya6@gmail.com"]; let wi=0,ci=0,del=false;
+const words=["TECHNOLOGY ITSELF IS ENOUGH.","visit website@.","www.ronaldronnex.simdif.com.","ronaldmtafya6@gmail.com","REMEMBER TO BE MINDFUL🤔 OF WHO YOU ARE AND WHAT YOU DO"]; let wi=0,ci=0,del=false;
 function type(){ const w=words[wi]; if(!del){ ci++; if(ci===w.length){ del=true; setTimeout(type,1500); return; } } else{ ci--; if(ci===0){ del=false; wi=(wi+1)%words.length; } } document.getElementById('typed').textContent=w.substring(0,ci); setTimeout(type,del?40:90); } type();
 
 // PHOTOS - AUTO FROM MY_PHOTOS LIST
