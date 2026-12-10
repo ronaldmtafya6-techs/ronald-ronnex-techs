@@ -121,9 +121,10 @@ audio{width:100%;max-width:100%}img{max-width:100%}
 <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff">🎤 BENZOO</p><audio controls><source src="RONNIE.Mp3.mp3"></audio></div><br>
 <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff">🎤 REFRESH</p><audio controls><source src="Blaq.mp3"></audio></div><br>
   <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff">🎤 MUSIC PLEASE</p><audio controls><source src="Chubbs.mp3"></audio></div><br>
-  <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff">🎤 DJ RONALD REFRESH</p><audio controls><source src="Free-BEAT.mp3"></audio></div><br>
+  <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff"><marquee>🎤 DJ RONALD REFRESH</marquee></p><audio controls><source src="Free-BEAT.mp3"></audio></div><br>
   <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff">🎤 TECHS WITH MUSIC</p><audio controls><source src="Ice Beats.mp3"></audio></div><br>
 </div>
+  <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff"><marquee>🎤 FEEL THE MUSIC📼</marquee></p><audio controls><source src="indota.mp3"></audio></div><br>
   
 <div class="section" id="work"><h2>Selected Work</h2>
 <div class="card" style="text-align:center"><h3>🎓 SCHOOL EXAM PORTAL</h3><p style="font-size:40px">🚧</p><p style="font-weight:900;color:#00a8cc;font-size:22px">COMING SOON</p></div>
@@ -190,7 +191,7 @@ const h1Text="RONALD RONNEX MTAFYA TECHS"; let h1i=0, h1Started=false;
 function startH1(){ if(h1Started) return; h1Started=true; h1Type(); }
 function h1Type(){ if(h1i<=h1Text.length){ document.getElementById('h1typed').textContent=h1Text.substring(0,h1i); h1i++; setTimeout(h1Type,110); } }
 document.getElementById('skipBtn').addEventListener('click',()=>{ finishIntro(); });
-const words=["TECHNOLOGY ITSELF IS ENOUGH.","visit my website@.","www.ronaldronnex.simdif.com.", "ronaldmtafya6@gmail.com","REMEMBER TO BE MINDFUL🤔 OF WHO YOU ARE AND WHAT YOU DO"]; let wi=0,ci=0,del=false;
+const words=["TECHNOLOGY ITSELF IS ENOUGH.","visit my website@.","www.ronaldronnex.simdif.com.", "ronaldmtafya6@gmail.com.","REMEMBER TO BE MINDFUL🤔 OF WHO YOU ARE AND WHAT YOU DO."]; let wi=0,ci=0,del=false;
 function type(){ const w=words[wi]; if(!del){ ci++; if(ci===w.length){ del=true; setTimeout(type,1500); return; } } else{ ci--; if(ci===0){ del=false; wi=(wi+1)%words.length; } } document.getElementById('typed').textContent=w.substring(0,ci); setTimeout(type,del?40:90); } type();
 
 // PHOTOS - AUTO FROM MY_PHOTOS LIST
@@ -226,7 +227,7 @@ function doRegister(){
 function sendEmail(){ const n=document.getElementById('cName').value||'', e=document.getElementById('cEmail').value||'', m=document.getElementById('cMsg').value||''; window.location.href='mailto:ronaldmtafya6@gmail.com?subject=New Project from '+encodeURIComponent(n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\nMessage: '+m); }
 function openAdminLogin(){ document.getElementById('adminLoginModal').classList.add('open'); }
 function closeAdminLogin(){ document.getElementById('adminLoginModal').classList.remove('open'); }
-function checkAdmin(){ if(document.getElementById('adminPass').value===ADMIN_PASSWORD){ closeAdminLogin(); document.getElementById('adminModal').classList.add('open'); renderAdmin(); } else alert('Wrong Password Bwana!'); }
+function checkAdmin(){ if(document.getElementById('adminPass').value===ADMIN_PASSWORD){ closeAdminLogin(); document.getElementById('adminModal').classList.add('open'); renderAdmin(); } else alert('Wrong Password are you the admin one last attempt otherwise your phone will be locked until you contact RONALD!'); }
 function closeAdmin(){ document.getElementById('adminModal').classList.remove('open'); }
 function getAnns(){ return JSON.parse(localStorage.getItem('rrt_anns')||'[]'); }
 function getFiles(){ return JSON.parse(localStorage.getItem('rrt_files')||'[]'); }
