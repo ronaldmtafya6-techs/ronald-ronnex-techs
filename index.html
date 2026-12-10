@@ -55,6 +55,7 @@ input,textarea,select{width:100%;padding:13px;margin:6px 0;border-radius:10px;bo
 .announce{background:#eaf9ff;border:2px dashed #00a8cc;padding:14px;border-radius:14px;margin:10px 0;word-wrap:break-word}body.dark .announce{background:#111}
 .badge{background:#e0f7ff;padding:6px 16px;border-radius:20px;font-weight:800;display:inline-block;font-size:13px}
 audio{width:100%;max-width:100%}img{max-width:100%}
+  header{color:#fff}
 @media(max-width:600px){.header a{display:none}.hero{padding:30px 12px 20px}.slider img{height:240px}.btn{width:100%}#pleaseWait img{width:150px;height:150px}.section{padding:20px 12px}.card{padding:14px}.video-grid{grid-template-columns:1fr}.video-card video{max-height:240px}.modal{padding:10px}.modal-box{padding:16px}}
 @media(min-width:1200px){.section{max-width:1000px}.hero h1{font-size:48px}}
 </style>
@@ -245,7 +246,7 @@ function buildVideos(){
 function addVideo(){
   const f=document.getElementById('videoInput').files[0];
   const t=document.getElementById('videoTitle').value||(f?f.name:'My Video');
-  if(!f) return alert('Choose a video first bwana!');
+  if(!f) return alert('Choose a video first!');
   let reader=new FileReader();
   reader.onload=e=>{ let v=getVideos(); v.push({title:t,data:e.target.result}); localStorage.setItem('rrt_videos',JSON.stringify(v)); renderVideos(); alert('Video Added!'); };
   reader.readAsDataURL(f);
