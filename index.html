@@ -159,7 +159,7 @@ audio{width:100%;max-width:100%}img{max-width:100%}
 
 <script>
 
-let MY_PHOTOS = ["IMG_E3469.JPG", "IMG_E3474.JPG", "IMG_E3475.JPG", "IMG_E3476.JPG", "IMG_E3476.JPG",];
+let MY_PHOTOS = ["IMG_E3469.JPG", "IMG_E3474.JPG", "IMG_E3475.JPG", "IMG_E3476.JPG", "IMG_E3476.JPG", "IMG_2027.PNG", "IMG_2028.JPG", "IMG_2029.JPG", "IMG_2030.JPG", "IMG_2031.JPG", "IMG_3478.JPG"];
 let MY_VIDEOS = ["video1.mp4", "video2.mp4", "video3.mp4"];
 let MY_LOGO = "IMG_E3469.JPG";
 let ADMIN_PASSWORD = "RONALD RONNEX TECHS"; 
@@ -176,11 +176,11 @@ setTimeout(()=>{
     if(p>=100){ clearInterval(li); document.getElementById('loadWrap').style.display='none'; document.getElementById('loadText').style.display='none'; document.getElementById('pleaseWait').style.display='block'; setTimeout(finishIntro,2000); }
   },60);
 },7000);
-const h1Text="RONALD RONNEX TECHS"; let h1i=0, h1Started=false;
+const h1Text="RONALD RONNEX MTAFYA TECHS"; let h1i=0, h1Started=false;
 function startH1(){ if(h1Started) return; h1Started=true; h1Type(); }
 function h1Type(){ if(h1i<=h1Text.length){ document.getElementById('h1typed').textContent=h1Text.substring(0,h1i); h1i++; setTimeout(h1Type,110); } }
 document.getElementById('skipBtn').addEventListener('click',()=>{ finishIntro(); });
-const words=["School Portals.","Business Websites.","Professional Systems.","Report Card Systems."]; let wi=0,ci=0,del=false;
+const words=["School Portals.","Business Websites.","Professional Systems.","ronaldmtafya6@gmail.com"]; let wi=0,ci=0,del=false;
 function type(){ const w=words[wi]; if(!del){ ci++; if(ci===w.length){ del=true; setTimeout(type,1500); return; } } else{ ci--; if(ci===0){ del=false; wi=(wi+1)%words.length; } } document.getElementById('typed').textContent=w.substring(0,ci); setTimeout(type,del?40:90); } type();
 
 // PHOTOS - AUTO FROM MY_PHOTOS LIST
@@ -236,7 +236,6 @@ function renderAnns(){ let a=getAnns(); let box=document.getElementById('announc
 function addFile(){ const f=document.getElementById('fileInput').files[0]; const n=document.getElementById('fileName').value||(f?f.name:'File'); if(!f) return alert('Choose a file first'); let reader=new FileReader(); reader.onload=e=>{ let files=getFiles(); files.push({name:n,data:e.target.result}); localStorage.setItem('rrt_files',JSON.stringify(files)); renderFiles(); alert('File Added!'); }; reader.readAsDataURL(f); }
 function renderFiles(){ let files=getFiles(); let box=document.getElementById('fileList'); let abox=document.getElementById('adminFileList'); let html=files.length?files.map((f,i)=>`<div>📄 <a href="${f.data}" download="${f.name}">${f.name}</a> <button onclick="deleteFile(${i})">Delete</button></div>`).join(''):'<p style="color:#888">No files yet.</p>'; if(box) box.innerHTML=html; if(abox) abox.innerHTML=html; }
 function deleteFile(i){ let f=getFiles(); f.splice(i,1); localStorage.setItem('rrt_files',JSON.stringify(f)); renderFiles(); }
-// VIDEOS - AUTO FROM MY_VIDEOS LIST + ADMIN VIDEOS
 function buildVideos(){
   let adminV=getVideos();
   let html=MY_VIDEOS.map((v,i)=>`<div class="card video-card"><video src="${v}" controls poster="${MY_PHOTOS[0]||''}"></video><p>Video ${i+1}</p></div>`).join('');
@@ -264,7 +263,6 @@ function addPhoto(){
   const f=document.getElementById('photoInput').files[0]; if(!f) return alert('Choose photo first');
   let reader=new FileReader(); reader.onload=e=>{ let p=JSON.parse(localStorage.getItem('rrt_extra_photos')||'[]'); p.push(e.target.result); localStorage.setItem('rrt_extra_photos',JSON.stringify(p)); buildPhotos(); updateSlider(); alert('Photo Added!'); }; reader.readAsDataURL(f);
 }
-// START EVERYTHING
 buildPhotos(); updateSlider(); buildVideos();
 renderAnns(); renderFiles(); renderVideos(); updateCounts();
 </script>
