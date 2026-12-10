@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 html{scroll-behavior:smooth}
-body{margin:0;background-image: url('IMG_E3469.JPG');background-position:center;background-size:cover;background-attachment:fixed;color:#111;overflow-x:hidden}
+body{margin:0;background-image: url('IMG_E3469.JPG');background-position:center;background-size:9px;background-attachment:fixed;color:#111;overflow-x:hidden}
 body.dark{background:#0a0a0a;color:#fff}
 body.intro-lock{overflow:hidden!important;height:100vh;height:100dvh}
 #splash{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;background:#020a18;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;text-align:center;padding:16px;overflow:hidden}
@@ -96,7 +96,7 @@ audio{width:100%;max-width:100%}img{max-width:100%}
 <div class="hero">
   <h1><span id="h1typed"></span></h1>
   <p style="color:#555;max-width:600px;margin:auto;line-height:1.6">Professional Software Developer from Chitipa, Malawi.<br>Building clean, fast and professional systems for schools and businesses.</p>
-  <div class="typing-box">WHAT I CAN BULID <span id="typed"></span></div>
+  <div class="typing-box">🎯 QUOTE OUT<span id="typed"></span></div>
   <a class="btn btn-blue" href="#work">VIEW MY WORK →</a>
   <button class="btn btn-aqua" onclick="openRegister()">START A PROJECT →</button>
 </div>
@@ -123,8 +123,8 @@ audio{width:100%;max-width:100%}img{max-width:100%}
   <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff">🎤 MUSIC PLEASE</p><audio controls><source src="Chubbs.mp3"></audio></div><br>
   <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff"><marquee>🎤 DJ RONALD REFRESH</marquee></p><audio controls><source src="Free-BEAT.mp3"></audio></div><br>
   <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff">🎤 TECHS WITH MUSIC</p><audio controls><source src="Ice Beats.mp3"></audio></div><br>
+  <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff"><marquee>🎤 FEEL THE MUSIC📼</marquee></p><audio controls><source src="indota.mp3"></audio></div>
 </div>
-  <div style="background:#0b2a4a;color:#fff;border-radius:18px;padding:18px;text-align:center"><p style="margin:0;font-weight:900;color:#00e5ff"><marquee>🎤 FEEL THE MUSIC📼</marquee></p><audio controls><source src="indota.mp3"></audio></div><br>
   
 <div class="section" id="work"><h2>Selected Work</h2>
 <div class="card" style="text-align:center"><h3>🎓 SCHOOL EXAM PORTAL</h3><p style="font-size:40px">🚧</p><p style="font-weight:900;color:#00a8cc;font-size:22px">COMING SOON</p></div>
@@ -150,9 +150,8 @@ audio{width:100%;max-width:100%}img{max-width:100%}
 </div></div>
 
 <div class="modal" id="adminLoginModal"><div class="modal-box">
-<h2>🔐 Admin Login</h2><input type="password" id="adminPass" placeholder="Enter Admin Password">
-<button class="btn btn-blue" style="width:100%" onclick="checkAdmin()">LOGIN</button>
-<p style="font-size:12px;color:#888;text-align:center">Default password: <b>ronald123</b></p>
+<h2>🔐 Admin Login</h2><input type="password" id="adminPass" placeholder="Enter Admin Password (IT'S ONLY FOR RONALD THE ADMIN)">
+<button class="btn btn-blue" style="width:100%" onclick="checkAdmin()">LOGIN⬅</button>
 <button class="btn" style="width:100%;background:#eee" onclick="closeAdminLogin()">Close</button>
 </div></div>
 
@@ -191,7 +190,7 @@ const h1Text="RONALD RONNEX MTAFYA TECHS"; let h1i=0, h1Started=false;
 function startH1(){ if(h1Started) return; h1Started=true; h1Type(); }
 function h1Type(){ if(h1i<=h1Text.length){ document.getElementById('h1typed').textContent=h1Text.substring(0,h1i); h1i++; setTimeout(h1Type,110); } }
 document.getElementById('skipBtn').addEventListener('click',()=>{ finishIntro(); });
-const words=["TECHNOLOGY ITSELF IS ENOUGH.","visit my website@.","www.ronaldronnex.simdif.com.", "ronaldmtafya6@gmail.com.","REMEMBER TO BE MINDFUL🤔 OF WHO YOU ARE AND WHAT YOU DO."]; let wi=0,ci=0,del=false;
+const words=["TECHNOLOGY ITSELF IS ENOUGH.","visit my website🌐.","www.ronaldronnex.simdif.com.","Email me @.", "ronaldmtafya6@gmail.com.","REMEMBER TO BE MINDFUL🤔 OF WHO YOU ARE AND WHAT YOU DO."]; let wi=0,ci=0,del=false;
 function type(){ const w=words[wi]; if(!del){ ci++; if(ci===w.length){ del=true; setTimeout(type,1500); return; } } else{ ci--; if(ci===0){ del=false; wi=(wi+1)%words.length; } } document.getElementById('typed').textContent=w.substring(0,ci); setTimeout(type,del?40:90); } type();
 
 // PHOTOS - AUTO FROM MY_PHOTOS LIST
@@ -221,7 +220,7 @@ function doRegister(){
   if(found){ document.getElementById('regStatus').textContent='⚠️ ALREADY REGISTERED - '+found.name+' - Status: '+found.status.toUpperCase()+'. Please wait for approval.'; return; }
   users.push({name,phone,email,project:proj,msg,status:'pending',date:new Date().toLocaleString()});
   saveUsers(users);
-  document.getElementById('regStatus').textContent='✅ Registered! Please wait for Ronald approval.';
+  document.getElementById('regStatus').textContent='✔ Registered! Please wait for RONALD RONNEX TECHS approval.';
   renderAdmin(); updateCounts();
 }
 function sendEmail(){ const n=document.getElementById('cName').value||'', e=document.getElementById('cEmail').value||'', m=document.getElementById('cMsg').value||''; window.location.href='mailto:ronaldmtafya6@gmail.com?subject=New Project from '+encodeURIComponent(n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\nMessage: '+m); }
