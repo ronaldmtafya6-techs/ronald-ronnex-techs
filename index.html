@@ -10,21 +10,38 @@ body{margin:0;background-image: url('IMG_E3469.JPG');background-position:center;
 body.dark{background:#0a0a0a;color:#fff}
 body.intro-lock{overflow:hidden!important;height:100vh;height:100dvh}
 #splash{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;background:#020a18;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;text-align:center;padding:16px;overflow:hidden}
+#splash::before{content:"";position:absolute;inset:-8px;z-index:0;background-image:linear-gradient(rgba(2,10,24,.42),rgba(2,10,24,.62)),url('IMG_E3469.JPG');background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(3px);transform:scale(1.02)}
+#splash>*{position:relative;z-index:1}
 #splash h1{font-size:clamp(28px,8vw,52px);margin:0;line-height:1.1;max-width:95vw}
 #splash h1 span{color:aqua;text-shadow:0 0 20px #16f716;font-family:russian}
-#introHi{font-size:clamp(50px,16vw,90px);color:green;font-weight:900;font-family:russian}
+#introHi{font-size:clamp(50px,16vw,90px);color:green;font-weight:900;font-family:russian;min-height:1.1em}
+#introHi.typing::after{content:"";display:inline-block;width:.08em;height:.82em;margin-left:.08em;background:green;vertical-align:-.05em;animation:introCursor .65s steps(1,end) infinite}
+@keyframes introCursor{50%{opacity:0}}
 #introQuote{font-size:clamp(15px,4.5vw,26px);font-weight:900;color:#fff;background:#0b2a4a;font-family:russian;border:2px solid #00e5ff;padding:14px 16px;border-radius:16px;box-shadow:0 0 30px #00e5ff;display:none;margin-top:16px;max-width:92vw;line-height:1.4}
 #loadWrap{width:90%;max-width:280px;height:10px;background:#222;border-radius:20px;overflow:hidden;margin-top:20px;display:none}
 #loadBar{height:100%;width:0;background:#00e5ff;box-shadow:0 0 15px #00e5ff}
 #loadText{margin-top:8px;font-size:14px}
 #pleaseWait{display:none;text-align:center;max-width:92vw}
-#pleaseWait img{width:180px;height:180px;max-width:45vw;max-height:45vw;border-radius:50%;object-fit:cover;border:4px solid #00e5ff;box-shadow:0 0 40px #00e5ff,0 0 80px #00a8cc;background:#fff}
+#pleaseWait img{width:min(380px,88vw);height:auto;max-width:88vw;max-height:42vh;aspect-ratio:3/2;border-radius:18px;object-fit:contain;border:3px solid #00e5ff;box-shadow:0 0 40px #00e5ff,0 0 80px #00a8cc;background:#000}
 #pleaseWait h2{font-size:clamp(20px,6vw,28px);letter-spacing:2px}
-#skipBtn{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:48px;height:48px;border:2px solid #00e5ff;border-radius:50%;background:#0b2a4a;color:#fff;font-size:22px;cursor:pointer}
+.waitDots{display:inline-flex;align-items:flex-end;height:20px;margin-left:5px;gap:5px}
+.waitDots span{width:7px;height:7px;border-radius:50%;background:#00e5ff;box-shadow:0 0 10px #00e5ff;animation:waitDotBounce .8s ease-in-out infinite}
+.waitDots span:nth-child(2){animation-delay:.15s}
+.waitDots span:nth-child(3){animation-delay:.3s}
+@keyframes waitDotBounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-8px);opacity:1}}
+#loaderMark{display:none;position:relative;width:120px;height:120px;margin:0 0 18px}
+#loaderMark::before,#loaderMark::after{content:"";position:absolute;border-radius:50%;inset:0}
+#loaderMark::before{border:3px solid rgba(0,229,255,.18);border-top-color:#00e5ff;border-right-color:#16f716;animation:orbitLoader 1.1s linear infinite;box-shadow:0 0 25px rgba(0,229,255,.25)}
+#loaderMark::after{inset:24px;border:3px solid rgba(255,255,255,.12);border-bottom-color:#fff;animation:orbitLoader 1.6s linear infinite reverse}
+#loaderLogo{position:absolute;inset:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 0 18px rgba(0,229,255,.55)}
+#loaderLogo img{width:100%;height:100%;object-fit:cover}
+@keyframes orbitLoader{to{transform:rotate(360deg)}}
 h1{text-align:center}
 .header{position:sticky;top:0;background:#0b2a4a;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:100;box-shadow:0 0 25px #00e5ff,0 0 50px #00a8cc;border-bottom:2px solid #00e5ff;animation:glowOnce 2s ease forwards;flex-wrap:wrap;gap:8px}
 @keyframes glowOnce{0%{box-shadow:0 0 0 #00e5ff}100%{box-shadow:0 0 25px #00e5ff,0 0 50px #00a8cc}}
 .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(14px,4vw,19px);color:#fff;flex:1;min-width:0;white-space:nowrap;overflow:hidden}.logo span{color:#00e5ff}
+.logo,.hero h1{font-family:'Orbitron','Trebuchet MS','Segoe UI',Arial,sans-serif;font-weight:900;letter-spacing:.04em}
+.logo{text-shadow:0 0 8px rgba(0,229,255,.35)}
 .logo img{width:48px;height:50px;min-width:48px;border-radius:50%;object-fit:cover;border:2px solid #00e5ff;background:#fff}
 .header-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .header a{color:#fff;text-decoration:none;font-weight:700;font-size:13px}
@@ -36,6 +53,14 @@ h1{text-align:center}
 #sideNav .close{float:right;background:#fff;color:#0b2a4a;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:900}
 .hero{padding:40px 16px 24px;text-align:center;background:linear-gradient(180deg,#eaf9ff,#fff)}body.dark .hero{background:linear-gradient(180deg,#0b2a4a,#111)}
 .hero h1{font-size:clamp(28px,8vw,44px);margin:10px 0;color:#0b2a4a;min-height:90px}body.dark .hero h1{color:#fff}
+#h1typed{display:flex;align-items:center;justify-content:center;width:100%}
+.circuit-logo-wrap{position:relative;display:block;width:min(760px,100%);aspect-ratio:2.7/1;overflow:hidden;border:1px solid rgba(0,229,255,.65);border-radius:16px;background:#02050a;box-shadow:0 0 18px rgba(0,168,204,.45);opacity:0;transform:translateY(18px) scale(.96);animation:circuitLogoEnter 1.2s cubic-bezier(.2,.8,.2,1) forwards,circuitLogoPulse 3.6s ease-in-out 1.2s infinite}
+.circuit-logo-wrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.circuit-logo-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(0,229,255,.12) 45%,rgba(0,229,255,.8) 49%,rgba(255,255,255,.95) 50%,rgba(0,229,255,.8) 51%,rgba(0,229,255,.12) 55%,transparent 62%);background-size:230% 100%;background-position:160% 0;mix-blend-mode:screen;opacity:0;animation:circuitTraceScan 3.8s ease-in-out 1.1s infinite}
+@keyframes circuitLogoEnter{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes circuitLogoPulse{0%,100%{box-shadow:0 0 16px rgba(0,168,204,.35)}50%{box-shadow:0 0 30px rgba(0,229,255,.7)}}
+@keyframes circuitTraceScan{0%,15%{background-position:160% 0;opacity:0}25%{opacity:.9}75%{opacity:.65}100%{background-position:-60% 0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.circuit-logo-wrap{animation:none;opacity:1;transform:none}.circuit-logo-wrap::after{display:none}}
 .typing-box{font-size:clamp(17px,5vw,22px);font-weight:800;min-height:32px}#typed{color:#00a8cc;border-right:4px solid #00a8cc}
 .btn{display:inline-block;padding:14px 24px;border-radius:30px;font-weight:900;text-decoration:none;margin:6px 4px;cursor:pointer;border:none;font-size:15px;max-width:100%}
 .btn-blue{background:#0b2a4a;color:#fff}.btn-aqua{background:#00a8cc;color:#fff}
@@ -86,7 +111,7 @@ header{color:#fff}
   input,textarea,select{font-size:16px;min-height:48px}
   .modal{padding:8px;align-items:flex-end}
   .modal-box{max-height:88dvh;margin:auto 0 0;border-radius:18px 18px 0 0;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
-  #pleaseWait img{width:min(150px,42vw);height:min(150px,42vw)}
+  #pleaseWait img{width:min(340px,88vw);height:auto;max-height:40vh}
   #introQuote{padding:12px;margin-top:10px}
   #loadWrap{margin-top:14px}
   .footer{padding-bottom:max(22px,env(safe-area-inset-bottom))}
@@ -104,15 +129,15 @@ header{color:#fff}
 <body class="intro-lock">
 
 <div id="splash">
-  <div id="introHi">HELLO!</div>
+  <div id="introHi" class="typing" aria-label="Hello"></div>
   <h1 id="introMain" style="display:none"><span>WELCOME TO<br><br><br>RONALD RONNEX <span style="color:#00e5ff">TECHS</span></span></h1>
  <br>
  <br>
   <div id="introQuote">“ TECHNOLOGY ITSELF IS ENOUGH ”</div>
   <div id="loadWrap"><div id="loadBar"></div></div>
   <p id="loadText"></p>
-  <div id="pleaseWait"><img src="IMG_E3469.JPG"><h2 style="margin:12px 0 0">PLEASE WAIT...</h2><p style="color:#aaa">LOADING RONALD RONNEX TECHS...</p></div>
-  <button id="skipBtn" onclick="finishIntro()">😎</button>
+  <div id="loaderMark"><div id="loaderLogo"><img src="IMG_E3469.JPG" alt=""></div></div>
+  <div id="pleaseWait"><img src="IMG_E3469.JPG"><h2 style="margin:12px 0 0">PLEASE WAIT<span class="waitDots" aria-label="Loading"><span></span><span></span><span></span></span></h2><p style="color:#aaa">LOADING RONALD RONNEX TECHS...</p></div>
 </div>
 
 <div class="header">
@@ -216,20 +241,52 @@ let ADMIN_PASSWORD = "RONALD RONNEX TECHS";
 
 let introDone=false;
 function finishIntro(){ if(introDone) return; introDone=true; document.getElementById('splash').style.display='none'; document.body.classList.remove('intro-lock'); startH1(); }
-setTimeout(()=>{ document.getElementById('introHi').style.display='none'; document.getElementById('introMain').style.display='block'; },1500);
+function typeIntroHello(){
+  const text="HELLO!";
+  const intro=document.getElementById('introHi');
+  let i=0;
+  intro.textContent="";
+  const timer=setInterval(()=>{
+    intro.textContent=text.substring(0,i+1);
+    i++;
+    if(i===text.length){
+      clearInterval(timer);
+      setTimeout(()=>{
+        intro.classList.remove('typing');
+        intro.style.display='none';
+        document.getElementById('introMain').style.display='block';
+      },700);
+    }
+  },180);
+}
+typeIntroHello();
 setTimeout(()=>{ document.getElementById('introQuote').style.display='block'; },3500);
 setTimeout(()=>{
   document.getElementById('introHi').style.display='none'; document.getElementById('introMain').style.display='none'; document.getElementById('introQuote').style.display='none';
-  document.getElementById('loadWrap').style.display='block';
+  document.getElementById('loadWrap').style.display='none';
+  document.getElementById('loaderMark').style.display='block';
+  document.getElementById('loadText').style.display='block';
+  document.getElementById('loadText').textContent='Preparing experience...';
   let p=0; let li=setInterval(()=>{
     p+=2; document.getElementById('loadBar').style.width=p+'%'; document.getElementById('loadText').textContent='LOADING... '+p+'%';
-    if(p>=100){ clearInterval(li); document.getElementById('loadWrap').style.display='none'; document.getElementById('loadText').style.display='none'; document.getElementById('pleaseWait').style.display='block'; setTimeout(finishIntro,2000); }
+    if(p>=100){ clearInterval(li); document.getElementById('loaderMark').style.display='none'; document.getElementById('loadText').style.display='none'; document.getElementById('pleaseWait').style.display='block'; setTimeout(finishIntro,2000); }
   },60);
 },7000);
-const h1Text="RONALD RONNEX TECHS"; let h1i=0, h1Started=false;
-function startH1(){ if(h1Started) return; h1Started=true; h1Type(); }
-function h1Type(){ if(h1i<=h1Text.length){ document.getElementById('h1typed').textContent=h1Text.substring(0,h1i); h1i++; setTimeout(h1Type,110); } }
-document.getElementById('skipBtn').addEventListener('click',()=>{ finishIntro(); });
+const h1Text="RONALD RONNEX TECHS"; let h1Started=false;
+function startH1(){
+  if(h1Started) return;
+  h1Started=true;
+  const heading=document.getElementById('h1typed');
+  heading.innerHTML="";
+  const logo=document.createElement("span");
+  logo.className="circuit-logo-wrap";
+  const image=document.createElement("img");
+  image.src=MY_LOGO;
+  image.alt="";
+  logo.appendChild(image);
+  heading.appendChild(logo);
+  heading.setAttribute("aria-label",h1Text);
+}
 const words=["TECHNOLOGY ITSELF IS ENOUGH.","visit my website🌐.","www.ronaldronnex.simdif.com.","Email me @.", "ronaldmtafya6@gmail.com.","REMEMBER TO BE MINDFUL🤔 OF WHO YOU ARE AND WHAT YOU DO."]; let wi=0,ci=0,del=false;
 function type(){ const w=words[wi]; if(!del){ ci++; if(ci===w.length){ del=true; setTimeout(type,1500); return; } } else{ ci--; if(ci===0){ del=false; wi=(wi+1)%words.length; } } document.getElementById('typed').textContent=w.substring(0,ci); setTimeout(type,del?40:90); } type();
 
