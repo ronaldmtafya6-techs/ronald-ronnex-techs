@@ -43,13 +43,18 @@ h1{text-align:center}
 .logo,.hero h1{font-family:'Orbitron','Trebuchet MS','Segoe UI',Arial,sans-serif;font-weight:900;letter-spacing:.04em}
 .logo{text-shadow:0 0 8px rgba(0,229,255,.35)}
 .logo img{width:48px;height:50px;min-width:48px;border-radius:50%;object-fit:cover;border:2px solid #00e5ff;background:#fff}
-.header-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.header-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .header a{color:#fff;text-decoration:none;font-weight:700;font-size:13px}
+.header-links a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid rgba(0,229,255,.48);border-radius:999px;background:rgba(0,0,0,.14);font-weight:800;letter-spacing:.02em;transition:transform .2s ease,color .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.header-links a:hover{color:#052232;background:linear-gradient(135deg,#00e5ff,#00a8cc);border-color:#00e5ff;transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,229,255,.32)}
+.header-links a:active{transform:translateY(0) scale(.96)}
+.header-links a:focus-visible,#sideNav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .dark-btn{border:2px solid #00e5ff;background:#fff;color:#0b2a4a;padding:7px 12px;border-radius:20px;font-weight:900;cursor:pointer;font-size:13px}
 .menu-btn{background:#00a8cc;color:#fff;border:none;padding:9px 13px;border-radius:10px;font-weight:900;cursor:pointer;font-size:18px}
 #sideNav{position:fixed;top:0;right:-320px;width:280px;max-width:85vw;height:100%;height:100dvh;background:#0b2a4a;color:#fff;z-index:1000;padding:20px;transition:.4s;overflow-y:auto}
 #sideNav.open{right:0}
-#sideNav a{display:block;color:#fff;text-decoration:none;padding:13px 8px;border-bottom:1px solid #1a3a5a;font-weight:700;font-size:15px}
+#sideNav a{display:flex;align-items:center;min-height:48px;color:#fff;text-decoration:none;padding:11px 12px;margin:6px 0;border:1px solid rgba(0,229,255,.2);border-radius:12px;background:rgba(255,255,255,.03);font-weight:700;font-size:15px;transition:transform .2s ease,color .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+#sideNav a:hover{color:#052232;background:#00e5ff;border-color:#00e5ff;transform:translateX(-4px);box-shadow:0 0 16px rgba(0,229,255,.25)}
 #sideNav .close{float:right;background:#fff;color:#0b2a4a;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:900}
 .hero{padding:40px 16px 24px;text-align:center;background:linear-gradient(180deg,#eaf9ff,#fff)}body.dark .hero{background:linear-gradient(180deg,#0b2a4a,#111)}
 .hero h1{font-size:clamp(28px,8vw,44px);margin:10px 0;color:#0b2a4a;min-height:90px}body.dark .hero h1{color:#fff}
@@ -65,7 +70,10 @@ h1{text-align:center}
 .btn{display:inline-block;padding:14px 24px;border-radius:30px;font-weight:900;text-decoration:none;margin:6px 4px;cursor:pointer;border:none;font-size:15px;max-width:100%}
 .btn-blue{background:#0b2a4a;color:#fff}.btn-aqua{background:#00a8cc;color:#fff}
 .section{max-width:900px;margin:auto;padding:24px 16px}.section h2{text-align:center;font-size:clamp(22px,6vw,30px);color:#0b2a4a}body.dark .section h2{color:#00e5ff}.section p.sub{text-align:center;color:#666}
-.card{background:#fff;border:1px solid #e8eef2;border-radius:18px;padding:18px;margin-bottom:14px;word-wrap:break-word}body.dark .card{background:#1a1a1a;border-color:#333}
+.card{background:#e8f5e9;border:1px solid #a5d6a7;border-radius:18px;padding:18px;margin-bottom:14px;word-wrap:break-word;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-5px);border-color:#00a8cc;box-shadow:0 12px 28px rgba(0,168,204,.2)}}
+body.dark .card{background:#123b2a;border-color:#2e7d32}
+@media(hover:hover) and (pointer:fine){body.dark .card:hover{border-color:#00e5ff;box-shadow:0 12px 28px rgba(0,229,255,.16)}}
 .slider-wrap{position:relative;max-width:900px;margin:16px auto;overflow:hidden;border-radius:20px;border:3px solid #0b2a4a;background:#000}
 .slider{display:flex;transition:transform .6s}.slider img{width:100%;flex-shrink:0;height:380px;object-fit:cover}
 .slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.6);color:#fff;border:none;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:16px}
@@ -78,6 +86,29 @@ input,textarea,select{width:100%;padding:13px;margin:6px 0;border-radius:10px;bo
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto}
 .modal.open{display:flex}
 .modal-box{background:#fff;width:100%;max-width:520px;border-radius:18px;padding:20px;margin:auto;color:#111;max-height:92vh;max-height:92dvh;overflow:auto}body.dark .modal-box{background:#111;color:#fff}
+.animated-form-box{position:relative}
+.arrival-scene{height:96px;display:flex;justify-content:center;overflow:hidden;margin:-4px 0 12px;border-bottom:1px solid rgba(0,168,204,.2)}
+.arrival-art{display:block;width:min(280px,100%);height:100%}
+.arrival-panel{opacity:0;transform:translateY(9px);transform-box:fill-box;transform-origin:center bottom}
+.arrival-person{opacity:0;transform-box:fill-box;transform-origin:center bottom}
+.arrival-bag{transform-box:fill-box;transform-origin:center}
+.arrival-leg{transform-box:fill-box;transform-origin:top center}
+.arrival-impact{opacity:0;transform-box:fill-box;transform-origin:center}
+.animated-form-box.animate-arrival .arrival-panel{animation:arrivalPanel .45s ease 2.05s forwards}
+.animated-form-box.animate-arrival .arrival-person{animation:arrivalWalk 1.2s cubic-bezier(.2,.8,.2,1) .1s forwards}
+.animated-form-box.animate-arrival .arrival-leg{animation:arrivalStep .24s ease-in-out .1s 4 alternate}
+.animated-form-box.animate-arrival .arrival-leg-front{animation-direction:alternate-reverse}
+.animated-form-box.animate-arrival .arrival-bag{animation:arrivalBagDrop 1.05s cubic-bezier(.2,.8,.3,1) 1s forwards}
+.animated-form-box.animate-arrival .arrival-impact{animation:arrivalImpact .55s ease-out 1.52s forwards}
+.animated-form-box.animate-arrival .animated-form-content{animation:formReveal .65s ease 2.2s both}
+.animated-form-content{opacity:1;transform:none}
+@keyframes arrivalPanel{to{opacity:1;transform:translateY(0)}}
+@keyframes arrivalWalk{0%{opacity:0;transform:translateX(-75px)}30%{opacity:1}72%{transform:translateX(0)}100%{opacity:1;transform:translateX(6px) rotate(4deg)}}
+@keyframes arrivalStep{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes arrivalBagDrop{0%{transform:translateY(-13px) rotate(-9deg)}50%{transform:translate(5px,26px) rotate(16deg)}60%{transform:translate(3px,18px) rotate(-10deg)}69%{transform:translate(5px,26px) rotate(9deg)}76%{transform:translate(4px,22px) rotate(-7deg)}84%{transform:translate(5px,25px) rotate(5deg)}92%{transform:translate(5px,24px) rotate(-3deg)}100%{transform:translate(5px,25px) rotate(0)}}
+@keyframes arrivalImpact{0%{opacity:0;transform:scale(.35) rotate(-15deg)}35%{opacity:1;transform:scale(1.15) rotate(5deg)}70%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.9)}}
+@keyframes formReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.animated-form-box.animate-arrival .arrival-panel,.animated-form-box.animate-arrival .arrival-person{opacity:1;transform:none;animation:none}.animated-form-box.animate-arrival .arrival-leg{transform:none;animation:none}.animated-form-box.animate-arrival .arrival-bag{transform:translate(5px,25px);animation:none}.animated-form-box.animate-arrival .arrival-impact{display:none}.animated-form-box.animate-arrival .animated-form-content{opacity:1;transform:none;animation:none}}
 .footer{background:#0b2a4a;color:#fff;text-align:center;padding:22px 14px}.footer a{color:#00e5ff;text-decoration:none;font-weight:bold}
 .announce{background:#eaf9ff;border:2px dashed #00a8cc;padding:14px;border-radius:14px;margin:10px 0;word-wrap:break-word}body.dark .announce{background:#111}
 .badge{background:#e0f7ff;padding:6px 16px;border-radius:20px;font-weight:800;display:inline-block;font-size:13px}
@@ -94,8 +125,9 @@ header{color:#fff}
   .menu-btn{min-width:42px;height:42px;padding:8px}
   #sideNav{width:min(320px,88vw);max-width:none;padding:16px}
   #sideNav a{min-height:48px;display:flex;align-items:center}
-  .hero{padding:24px 12px 18px}
-  .hero h1{min-height:64px;font-size:clamp(26px,9vw,36px)}
+  .hero{padding:18px 10px 14px}
+  .hero h1{min-height:0;font-size:clamp(26px,9vw,36px);margin:4px 0 10px}
+  .circuit-logo-wrap{width:min(420px,86vw);aspect-ratio:3.2/1;border-radius:12px}
   .typing-box{font-size:16px;min-height:48px;overflow-wrap:anywhere}
   .section{padding:18px 12px}
   .section h2{margin:8px 0 14px;font-size:24px}
@@ -111,6 +143,7 @@ header{color:#fff}
   input,textarea,select{font-size:16px;min-height:48px}
   .modal{padding:8px;align-items:flex-end}
   .modal-box{max-height:88dvh;margin:auto 0 0;border-radius:18px 18px 0 0;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .arrival-scene{height:82px;margin:-2px 0 10px}
   #pleaseWait img{width:min(340px,88vw);height:auto;max-height:40vh}
   #introQuote{padding:12px;margin-top:10px}
   #loadWrap{margin-top:14px}
@@ -124,6 +157,7 @@ header{color:#fff}
   .section h2{font-size:21px}
 }
 @media(min-width:1200px){.section{max-width:1000px}.hero h1{font-size:48px}}
+@media(prefers-reduced-motion:reduce){.header-links a,#sideNav a{transition:none}}
 </style>
 </head>
 <body class="intro-lock">
@@ -142,19 +176,20 @@ header{color:#fff}
 
 <div class="header">
   <div class="logo"><img src="IMG_E3469.JPG" alt="Ronald Ronnex Techs logo">RONALD RONNEX  <span style="color:#00e5ff">TECHS</span></div>
-  <div class="header-links"><a href="#about">About</a> | <a href="#photos">Photos</a> | <a href="#videos">Videos</a> | <a href="#work">Work</a> | <button class="dark-btn" onclick="toggleDark()">🌙 Dark</button><button class="menu-btn" onclick="openSide()">☰</button></div>
+  <div class="header-links"><button class="dark-btn" onclick="toggleDark()">🌙 Dark</button><button class="menu-btn" id="menuToggle" aria-label="Open navigation menu" aria-controls="sideNav" aria-expanded="false" onclick="openSide()">☰</button></div>
 </div>
   
 <div id="sideNav">
   <button class="close" onclick="closeSide()">X</button>
   <h3>RONALD RONNEX <span style="color:#00e5ff">TECHS</span></h3>
-  <a href="#about" onclick="closeSide()">🏠 Home</a>
-  <a href="#photos" onclick="closeSide()">Photos</a>
-  <a href="#videos" onclick="closeSide()">🎬 Videos</a>
-  <a href="#work" onclick="closeSide()">💼 Work</a>
-  <a href="#contact" onclick="closeSide()">📧 Contact</a>
-  <a href="#" onclick="openRegister();closeSide();return false">📝 Register / Start Project</a>
-  <a href="#" onclick="openAdminLogin();closeSide();return false">🔐 Admin Site</a>
+  <a href="INDEX.HTML" onclick="closeSide()">🏠 Home</a>
+  <a href="ABOUT.HTML" onclick="closeSide()">About</a>
+  <a href="PHOTOS.HTML" onclick="closeSide()">Photos</a>
+  <a href="VIDEOS.HTML" onclick="closeSide()">🎬 Videos</a>
+  <a href="WORK.HTML" onclick="closeSide()">💼 Work</a>
+  <a href="CONTACT.HTML" onclick="closeSide()">📧 Contact</a>
+  <a href="INDEX.HTML?open=register" onclick="closeSide()">📝 Register / Start Project</a>
+  <a href="INDEX.HTML?open=admin" onclick="closeSide()">🔐 Admin Site</a>
   <p style="color:#aaa;font-size:12px;margin-top:20px"><br>Chitipa, Malawi</p>
 </div>
   
@@ -162,7 +197,7 @@ header{color:#fff}
   <h1><span id="h1typed"></span></h1>
   <p style="color:#555;max-width:600px;margin:auto;line-height:1.6">Professional Software Developer from Chitipa, Malawi.<br>Building clean, fast and professional systems for schools and businesses.</p>
   <div class="typing-box">🎯<span id="typed"></span></div>
-  <a class="btn btn-blue" href="#work">VIEW MY WORK →</a>
+  <a class="btn btn-blue" href="WORK.HTML">VIEW MY WORK →</a>
   <button class="btn btn-aqua" onclick="openRegister()">START A PROJECT →</button>
 </div>
 
@@ -206,18 +241,36 @@ header{color:#fff}
 
 <div class="footer"><h3>RONALD RONNEX <span style="color:#00e5ff">TECHS</span></h3><p>&copy; 2026 RONALD RONNEX <span style="color:#00e5ff">TECHS</span> - Chitipa, Malawi</p></div>
 
-<div class="modal" id="registerModal"><div class="modal-box">
+<div class="modal" id="registerModal"><div class="modal-box animated-form-box">
+<div class="arrival-scene" aria-hidden="true"><svg class="arrival-art" viewBox="0 0 260 96" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 87H248" stroke="#7ab8c7" stroke-width="2" stroke-linecap="round"/>
+<g class="arrival-panel"><rect x="160" y="8" width="76" height="75" rx="10" fill="#f3fbff" stroke="#00a8cc" stroke-width="2"/><rect x="172" y="19" width="51" height="6" rx="3" fill="#00a8cc"/><rect x="172" y="34" width="50" height="4" rx="2" fill="#b9d6df"/><rect x="172" y="45" width="43" height="4" rx="2" fill="#b9d6df"/><rect x="172" y="58" width="49" height="13" rx="4" fill="#0b2a4a"/></g>
+<g class="arrival-person"><path class="arrival-leg arrival-leg-back" d="M77 52L72 80L66 85H79" fill="none" stroke="#123b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="arrival-leg arrival-leg-front" d="M90 52L96 80L102 85H91" fill="none" stroke="#123b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M75 29Q83 25 91 29L96 53Q84 59 72 53Z" fill="#00a8cc"/><path d="M76 33L62 47M91 33Q108 35 151 42" fill="none" stroke="#f0b78c" stroke-width="5" stroke-linecap="round"/><circle cx="83" cy="17" r="9" fill="#f0b78c"/><path d="M74 16Q76 5 87 8Q94 11 92 18Q87 13 80 13Z" fill="#123b55"/>
+<g class="arrival-bag"><rect x="108" y="41" width="26" height="22" rx="4" fill="#0b2a4a" stroke="#00e5ff" stroke-width="2"/><path d="M115 41V36Q115 32 121 32Q127 32 127 36V41" fill="none" stroke="#00e5ff" stroke-width="2"/><path d="M118 51H124" stroke="#00e5ff" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="arrival-impact"><path d="M106 66l-7-5m12 13-2 9m18-11 8 3m-8-12 8-6" fill="none" stroke="#ff9d00" stroke-width="3" stroke-linecap="round"/><text x="101" y="57" fill="#ff7a00" stroke="#fff" stroke-width="1.5" paint-order="stroke" font-size="10" font-weight="900" font-family="Arial,sans-serif">BOOM!</text></g>
+<g class="arrival-impact"><path d="M106 66l-7-5m12 13-2 9m18-11 8 3m-8-12 8-6" fill="none" stroke="#ff9d00" stroke-width="3" stroke-linecap="round"/><text x="101" y="57" fill="#ff7a00" stroke="#fff" stroke-width="1.5" paint-order="stroke" font-size="10" font-weight="900" font-family="Arial,sans-serif">BOOM!</text></g>
+</svg></div>
+<div class="animated-form-content">
 <h2>📝 Register - Start Project</h2><p style="color:#666">Register to start a project. You will wait for Ronald's approval.</p>
 <input id="regName" placeholder="Full Name"><input id="regPhone" placeholder="Phone Number"><input id="regEmail" placeholder="Email"><select id="regProject"><option>School Portal</option><option>Business Website</option><option>Personal Website</option><option>Other System</option></select><textarea id="regMsg" placeholder="Describe your project..."></textarea>
 <button class="btn btn-blue" style="width:100%" onclick="doRegister()">REGISTER</button>
 <p id="regStatus" style="text-align:center;font-weight:900;color:#00a8cc"></p>
 <button class="btn" style="width:100%;background:#eee" onclick="closeRegister()">Close</button>
+</div>
 </div></div>
 
-<div class="modal" id="adminLoginModal"><div class="modal-box">
+<div class="modal" id="adminLoginModal"><div class="modal-box animated-form-box">
+<div class="arrival-scene" aria-hidden="true"><svg class="arrival-art" viewBox="0 0 260 96" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 87H248" stroke="#7ab8c7" stroke-width="2" stroke-linecap="round"/>
+<g class="arrival-panel"><rect x="160" y="8" width="76" height="75" rx="10" fill="#f3fbff" stroke="#00a8cc" stroke-width="2"/><rect x="172" y="19" width="51" height="6" rx="3" fill="#00a8cc"/><rect x="172" y="34" width="50" height="4" rx="2" fill="#b9d6df"/><rect x="172" y="45" width="43" height="4" rx="2" fill="#b9d6df"/><rect x="172" y="58" width="49" height="13" rx="4" fill="#0b2a4a"/></g>
+<g class="arrival-person"><path class="arrival-leg arrival-leg-back" d="M77 52L72 80L66 85H79" fill="none" stroke="#123b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="arrival-leg arrival-leg-front" d="M90 52L96 80L102 85H91" fill="none" stroke="#123b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M75 29Q83 25 91 29L96 53Q84 59 72 53Z" fill="#00a8cc"/><path d="M76 33L62 47M91 33Q108 35 151 42" fill="none" stroke="#f0b78c" stroke-width="5" stroke-linecap="round"/><circle cx="83" cy="17" r="9" fill="#f0b78c"/><path d="M74 16Q76 5 87 8Q94 11 92 18Q87 13 80 13Z" fill="#123b55"/>
+<g class="arrival-bag"><rect x="108" y="41" width="26" height="22" rx="4" fill="#0b2a4a" stroke="#00e5ff" stroke-width="2"/><path d="M115 41V36Q115 32 121 32Q127 32 127 36V41" fill="none" stroke="#00e5ff" stroke-width="2"/><path d="M118 51H124" stroke="#00e5ff" stroke-width="2" stroke-linecap="round"/></g></g>
+</svg></div>
+<div class="animated-form-content">
 <h2>🔐 Admin Login</h2><input type="password" id="adminPass" placeholder="Enter Admin Password (IT'S ONLY FOR RONALD THE ADMIN)">
 <button class="btn btn-blue" style="width:100%" onclick="checkAdmin()">LOGIN⬅</button>
 <button class="btn" style="width:100%;background:#eee" onclick="closeAdminLogin()">Close</button>
+</div>
 </div></div>
 
 <div class="modal" id="adminModal"><div class="modal-box" style="max-width:700px">
@@ -238,9 +291,11 @@ let MY_PHOTOS = ["IMG_E3469.JPG", "IMG_E3474.JPG", "IMG_E3475.JPG", "IMG_2921.PN
 let MY_VIDEOS = ["RONALD.Mp4.MOV", "SRDI2536.MOV"];
 let MY_LOGO = "IMG_E3469.JPG";
 let ADMIN_PASSWORD = "RONALD RONNEX TECHS"; 
+const requestedModal=new URLSearchParams(window.location.search).get('open');
+if(localStorage.getItem('rrt_dark_mode')==='true') document.body.classList.add('dark');
 
 let introDone=false;
-function finishIntro(){ if(introDone) return; introDone=true; document.getElementById('splash').style.display='none'; document.body.classList.remove('intro-lock'); startH1(); }
+function finishIntro(){ if(introDone) return; introDone=true; document.getElementById('splash').style.display='none'; document.body.classList.remove('intro-lock'); startH1(); if(requestedModal==='register') openRegister(); else if(requestedModal==='admin') openAdminLogin(); }
 function typeIntroHello(){
   const text="HELLO!";
   const intro=document.getElementById('introHi');
@@ -312,9 +367,9 @@ slider.addEventListener('touchend',event=>{
     distance<0?nextSlide():prevSlide();
   }
 },{passive:true});
-function toggleDark(){ document.body.classList.toggle('dark'); }
-function openSide(){ document.getElementById('sideNav').classList.add('open'); }
-function closeSide(){ document.getElementById('sideNav').classList.remove('open'); }
+function toggleDark(){ const isDark=document.body.classList.toggle('dark'); localStorage.setItem('rrt_dark_mode',isDark?'true':'false'); }
+function openSide(){ document.getElementById('sideNav').classList.add('open'); document.getElementById('menuToggle').setAttribute('aria-expanded','true'); }
+function closeSide(){ document.getElementById('sideNav').classList.remove('open'); document.getElementById('menuToggle').setAttribute('aria-expanded','false'); }
 function getStoredArray(key){
   try{
     const value=JSON.parse(localStorage.getItem(key)||'[]');
@@ -328,8 +383,20 @@ function escapeHtml(value){
 }
 function getUsers(){ return getStoredArray('rrt_users'); }
 function saveUsers(u){ localStorage.setItem('rrt_users',JSON.stringify(u)); }
-function openRegister(){ document.getElementById('registerModal').classList.add('open'); }
-function closeRegister(){ document.getElementById('registerModal').classList.remove('open'); }
+function openAnimatedForm(modalId){
+  const modal=document.getElementById(modalId), box=modal.querySelector('.animated-form-box');
+  modal.classList.add('open');
+  box.classList.remove('animate-arrival');
+  void box.offsetWidth;
+  box.classList.add('animate-arrival');
+}
+function closeAnimatedForm(modalId){
+  const modal=document.getElementById(modalId);
+  modal.classList.remove('open');
+  modal.querySelector('.animated-form-box').classList.remove('animate-arrival');
+}
+function openRegister(){ openAnimatedForm('registerModal'); }
+function closeRegister(){ closeAnimatedForm('registerModal'); }
 function doRegister(){
   const name=document.getElementById('regName').value.trim(), phone=document.getElementById('regPhone').value.trim(), email=document.getElementById('regEmail').value.trim(), proj=document.getElementById('regProject').value, msg=document.getElementById('regMsg').value.trim();
   if(!name||!email){ document.getElementById('regStatus').textContent='Please enter Name and Email'; return; }
@@ -342,8 +409,8 @@ function doRegister(){
   renderAdmin(); updateCounts();
 }
 function sendEmail(){ const n=document.getElementById('cName').value||'', e=document.getElementById('cEmail').value||'', m=document.getElementById('cMsg').value||''; window.location.href='mailto:ronaldmtafya6@gmail.com?subject=New Project from '+encodeURIComponent(n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\nMessage: '+m); }
-function openAdminLogin(){ document.getElementById('adminLoginModal').classList.add('open'); }
-function closeAdminLogin(){ document.getElementById('adminLoginModal').classList.remove('open'); }
+function openAdminLogin(){ openAnimatedForm('adminLoginModal'); }
+function closeAdminLogin(){ closeAnimatedForm('adminLoginModal'); }
 function checkAdmin(){ if(document.getElementById('adminPass').value===ADMIN_PASSWORD){ closeAdminLogin(); document.getElementById('adminModal').classList.add('open'); renderAdmin(); } else alert('Wrong Password are you the admin one last attempt otherwise your phone will be locked until you contact RONALD!'); }
 function closeAdmin(){ document.getElementById('adminModal').classList.remove('open'); }
 function getAnns(){ return getStoredArray('rrt_anns'); }
@@ -396,6 +463,7 @@ function addPhoto(){
 }
 buildPhotos(); updateSlider(); buildVideos();
 renderAnns(); renderFiles(); renderVideos(); updateCounts();
+if(requestedModal==='register'||requestedModal==='admin') finishIntro();
 
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape'){
