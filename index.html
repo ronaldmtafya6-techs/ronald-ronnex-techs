@@ -346,19 +346,23 @@ function typeIntroHello(){
     }
   },180);
 }
-typeIntroHello();
-setTimeout(()=>{ document.getElementById('introQuote').style.display='block'; },3500);
-setTimeout(()=>{
-  document.getElementById('introHi').style.display='none'; document.getElementById('introMain').style.display='none'; document.getElementById('introQuote').style.display='none';
-  document.getElementById('loadWrap').style.display='none';
-  document.getElementById('loaderMark').style.display='block';
-  document.getElementById('loadText').style.display='block';
-  document.getElementById('loadText').textContent='Preparing experience...';
-  let p=0; let li=setInterval(()=>{
-    p+=2; document.getElementById('loadBar').style.width=p+'%'; document.getElementById('loadText').textContent='LOADING... '+p+'%';
-    if(p>=100){ clearInterval(li); document.getElementById('loaderMark').style.display='none'; document.getElementById('loadText').style.display='none'; document.getElementById('pleaseWait').style.display='block'; setTimeout(finishIntro,2000); }
-  },60);
-},7000);
+if(requestedModal==='register'||requestedModal==='admin'){
+  setTimeout(finishIntro,0);
+}else{
+  typeIntroHello();
+  setTimeout(()=>{ document.getElementById('introQuote').style.display='block'; },3500);
+  setTimeout(()=>{
+    document.getElementById('introHi').style.display='none'; document.getElementById('introMain').style.display='none'; document.getElementById('introQuote').style.display='none';
+    document.getElementById('loadWrap').style.display='none';
+    document.getElementById('loaderMark').style.display='block';
+    document.getElementById('loadText').style.display='block';
+    document.getElementById('loadText').textContent='Preparing experience...';
+    let p=0; let li=setInterval(()=>{
+      p+=2; document.getElementById('loadBar').style.width=p+'%'; document.getElementById('loadText').textContent='LOADING... '+p+'%';
+      if(p>=100){ clearInterval(li); document.getElementById('loaderMark').style.display='none'; document.getElementById('loadText').style.display='none'; document.getElementById('pleaseWait').style.display='block'; setTimeout(finishIntro,2000); }
+    },60);
+  },7000);
+}
 const h1Text="RONALD RONNEX TECHS"; let h1Started=false;
 function startH1(){
   if(h1Started) return;
