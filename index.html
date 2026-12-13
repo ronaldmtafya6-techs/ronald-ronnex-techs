@@ -45,10 +45,21 @@ h1{text-align:center}
 .logo img{width:48px;height:50px;min-width:48px;border-radius:50%;object-fit:cover;border:2px solid #00e5ff;background:#fff}
 .header-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .header a{color:#fff;text-decoration:none;font-weight:700;font-size:13px}
-.header-links a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid rgba(0,229,255,.48);border-radius:999px;background:rgba(0,0,0,.14);font-weight:800;letter-spacing:.02em;transition:transform .2s ease,color .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
-.header-links a:hover{color:#052232;background:linear-gradient(135deg,#00e5ff,#00a8cc);border-color:#00e5ff;transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,229,255,.32)}
-.header-links a:active{transform:translateY(0) scale(.96)}
-.header-links a:focus-visible,#sideNav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nav-dropdown{position:static}
+.nav-button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid rgba(0,229,255,.48);border-radius:999px;background:rgba(0,0,0,.14);color:#fff;font-weight:800;font-size:13px;letter-spacing:.02em;cursor:pointer;transition:transform .2s ease,color .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.nav-button:hover,.nav-dropdown.open>.nav-button{color:#052232;background:linear-gradient(135deg,#00e5ff,#00a8cc);border-color:#00e5ff;transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,229,255,.32)}
+.nav-button:focus-visible,#sideNav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nav-panel{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 110px);overflow-y:auto;padding:16px;border:1px solid rgba(0,229,255,.65);border-radius:0 0 18px 18px;background:rgba(248,253,255,.98);color:#111;box-shadow:0 18px 38px rgba(0,0,0,.32);z-index:120}
+body.dark .nav-panel{background:rgba(12,20,28,.98);color:#fff}
+.nav-dropdown:focus-within>.nav-panel,.nav-dropdown.open>.nav-panel{display:block;animation:navPanelIn .18s ease-out}
+@media(hover:hover){.nav-dropdown:hover>.nav-panel{display:block;animation:navPanelIn .18s ease-out}}
+@keyframes navPanelIn{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+.nav-panel>.section{max-width:none;margin:0;padding:8px}
+.nav-panel .section h2{margin-top:4px}
+.nav-panel .slider-wrap{max-width:100%}
+.nav-panel .video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nav-panel .card{color:#111}
+body.dark .nav-panel .card{color:#fff}
 .dark-btn{border:2px solid #00e5ff;background:#fff;color:#0b2a4a;padding:7px 12px;border-radius:20px;font-weight:900;cursor:pointer;font-size:13px}
 .menu-btn{background:#00a8cc;color:#fff;border:none;padding:9px 13px;border-radius:10px;font-weight:900;cursor:pointer;font-size:18px}
 #sideNav{position:fixed;top:0;right:-320px;width:280px;max-width:85vw;height:100%;height:100dvh;background:#0b2a4a;color:#fff;z-index:1000;padding:20px;transition:.4s;overflow-y:auto}
@@ -109,7 +120,7 @@ input,textarea,select{width:100%;padding:13px;margin:6px 0;border-radius:10px;bo
 @keyframes arrivalImpact{0%{opacity:0;transform:scale(.35) rotate(-15deg)}35%{opacity:1;transform:scale(1.15) rotate(5deg)}70%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.9)}}
 @keyframes formReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.animated-form-box.animate-arrival .arrival-panel,.animated-form-box.animate-arrival .arrival-person{opacity:1;transform:none;animation:none}.animated-form-box.animate-arrival .arrival-leg{transform:none;animation:none}.animated-form-box.animate-arrival .arrival-bag{transform:translate(5px,25px);animation:none}.animated-form-box.animate-arrival .arrival-impact{display:none}.animated-form-box.animate-arrival .animated-form-content{opacity:1;transform:none;animation:none}}
-.footer{background:#0b2a4a;color:#fff;text-align:center;padding:22px 14px}.footer a{color:#00e5ff;text-decoration:none;font-weight:bold}
+.footer{background:#8a0ac5;color:#ffffff;text-align:center;padding:22px 14px}.footer a{color:#00e5ff;text-decoration:none;font-weight:bold}
 .announce{background:#eaf9ff;border:2px dashed #00a8cc;padding:14px;border-radius:14px;margin:10px 0;word-wrap:break-word}body.dark .announce{background:#111}
 .badge{background:#e0f7ff;padding:6px 16px;border-radius:20px;font-weight:800;display:inline-block;font-size:13px}
 audio{width:100%;max-width:100%}img{max-width:100%}
@@ -150,14 +161,23 @@ header{color:#fff}
   .footer{padding-bottom:max(22px,env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){
-  .logo{font-size:12px;gap:5px}
+  .logo{font-size:16px;gap:5px}
   .logo img{width:38px;height:38px;min-width:38px}
   .dark-btn{font-size:11px;padding:7px}
   .slider img{height:220px}
   .section h2{font-size:21px}
 }
 @media(min-width:1200px){.section{max-width:1000px}.hero h1{font-size:48px}}
-@media(prefers-reduced-motion:reduce){.header-links a,#sideNav a{transition:none}}
+@media(max-width:600px){
+  .header{gap:5px}
+  .header-links{width:100%;flex-wrap:wrap;overflow:visible;padding:2px 0 5px}
+  .nav-dropdown{flex:0 0 auto}
+  .nav-button{min-height:38px;padding:7px 10px;font-size:12px}
+  .nav-panel{position:absolute;top:100%;left:8px;transform:none;width:calc(100vw - 16px);max-height:calc(100dvh - 124px);padding:10px;border-radius:14px}
+  .nav-panel>.section{padding:4px}
+  .nav-panel .video-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.nav-button,#sideNav a{transition:none}.nav-dropdown:hover>.nav-panel,.nav-dropdown:focus-within>.nav-panel,.nav-dropdown.open>.nav-panel{animation:none}}
 </style>
 </head>
 <body class="intro-lock">
@@ -176,20 +196,27 @@ header{color:#fff}
 
 <div class="header">
   <div class="logo"><img src="IMG_E3469.JPG" alt="Ronald Ronnex Techs logo">RONALD RONNEX  <span style="color:#00e5ff">TECHS</span></div>
-  <div class="header-links"><button class="dark-btn" onclick="toggleDark()">🌙 Dark</button><button class="menu-btn" id="menuToggle" aria-label="Open navigation menu" aria-controls="sideNav" aria-expanded="false" onclick="openSide()">☰</button></div>
+  <div class="header-links" aria-label="Page sections">
+    <div class="nav-dropdown"><button class="nav-button" aria-expanded="false" aria-controls="panel-about" onclick="toggleNavSection('about')">REFRESH</button><div class="nav-panel" id="panel-about" role="region" aria-label="About section"></div></div>
+    <div class="nav-dropdown"><button class="nav-button" aria-expanded="false" aria-controls="panel-photos" onclick="toggleNavSection('photos')">Photos</button><div class="nav-panel" id="panel-photos" role="region" aria-label="Photos section"></div></div>
+    <div class="nav-dropdown"><button class="nav-button" aria-expanded="false" aria-controls="panel-videos" onclick="toggleNavSection('videos')">Videos</button><div class="nav-panel" id="panel-videos" role="region" aria-label="Videos section"></div></div>
+    <div class="nav-dropdown"><button class="nav-button" aria-expanded="false" aria-controls="panel-work" onclick="toggleNavSection('work')">Work</button><div class="nav-panel" id="panel-work" role="region" aria-label="Work section"></div></div>
+    <div class="nav-dropdown"><button class="nav-button" aria-expanded="false" aria-controls="panel-contact" onclick="toggleNavSection('contact')">Contact</button><div class="nav-panel" id="panel-contact" role="region" aria-label="Contact section"></div></div>
+    <button class="dark-btn" onclick="toggleDark()">🌙 Dark</button><button class="menu-btn" id="menuToggle" aria-label="Open navigation menu" aria-controls="sideNav" aria-expanded="false" onclick="openSide()">☰</button>
+  </div>
 </div>
   
 <div id="sideNav">
   <button class="close" onclick="closeSide()">X</button>
   <h3>RONALD RONNEX <span style="color:#00e5ff">TECHS</span></h3>
-  <a href="INDEX.HTML" onclick="closeSide()">🏠 Home</a>
-  <a href="ABOUT.HTML" onclick="closeSide()">About</a>
-  <a href="PHOTOS.HTML" onclick="closeSide()">Photos</a>
-  <a href="VIDEOS.HTML" onclick="closeSide()">🎬 Videos</a>
-  <a href="WORK.HTML" onclick="closeSide()">💼 Work</a>
-  <a href="CONTACT.HTML" onclick="closeSide()">📧 Contact</a>
-  <a href="INDEX.HTML?open=register" onclick="closeSide()">📝 Register / Start Project</a>
-  <a href="INDEX.HTML?open=admin" onclick="closeSide()">🔐 Admin Site</a>
+  <a href="index.html" onclick="closeSide()">🏠 Home</a>
+  <a href="#about" onclick="openNavSection('about');closeSide();return false">REFRESH</a>
+  <a href="#photos" onclick="openNavSection('photos');closeSide();return false">Photos</a>
+  <a href="#videos" onclick="openNavSection('videos');closeSide();return false">🎬 Videos</a>
+  <a href="#work" onclick="openNavSection('work');closeSide();return false">💼 Work</a>
+  <a href="#contact" onclick="openNavSection('contact');closeSide();return false">📧 Contact</a>
+  <a href="index.html?open=register" onclick="closeSide()">📝 Register / Start Project</a>
+  <a href="index.html?open=admin" onclick="closeSide()">🔐 Admin Site</a>
   <p style="color:#aaa;font-size:12px;margin-top:20px"><br>Chitipa, Malawi</p>
 </div>
   
@@ -197,7 +224,7 @@ header{color:#fff}
   <h1><span id="h1typed"></span></h1>
   <p style="color:#555;max-width:600px;margin:auto;line-height:1.6">Professional Software Developer from Chitipa, Malawi.<br>Building clean, fast and professional systems for schools and businesses.</p>
   <div class="typing-box">🎯<span id="typed"></span></div>
-  <a class="btn btn-blue" href="WORK.HTML">VIEW MY WORK →</a>
+  <button class="btn btn-blue" onclick="openNavSection('work')">VIEW MY WORK →</button>
   <button class="btn btn-aqua" onclick="openRegister()">START A PROJECT →</button>
 </div>
 
@@ -206,6 +233,8 @@ header{color:#fff}
 <div class="section" id="photos"><h2>WHO AM I</h2>
 <div class="slider-wrap"><div class="slider" id="slider"></div><button class="slider-btn prev" onclick="prevSlide()">◀</button><button class="slider-btn next" onclick="nextSlide()">▶</button></div>
 <div class="dots" id="dots"></div></div>
+
+<button class="nav-button" aria-expanded="false" aria-controls="panel-about" onclick="toggleNavSection('about')">REFRESH</button><div class="nav-panel" id="panel-about" role="region" aria-label="About section"></div></div>
 
 <div class="section" id="videos"><h2>🎬 Videos</h2><p class="sub">Watch My Work</p>
 <div class="video-grid" id="videoGallery"></div>
@@ -346,28 +375,134 @@ const words=["TECHNOLOGY ITSELF IS ENOUGH.","visit my website🌐.","www.ronaldr
 function type(){ const w=words[wi]; if(!del){ ci++; if(ci===w.length){ del=true; setTimeout(type,1500); return; } } else{ ci--; if(ci===0){ del=false; wi=(wi+1)%words.length; } } document.getElementById('typed').textContent=w.substring(0,ci); setTimeout(type,del?40:90); } type();
 
 // PHOTOS - AUTO FROM MY_PHOTOS LIST
-let slideIdx=0; const slider=document.getElementById('slider');
+let slideIdx=0,previewSlideIdx=0;
+let photoGalleries=[];
 function buildPhotos(){
-  let extra=getStoredArray('rrt_extra_photos');
-  let all=[...MY_PHOTOS, ...extra];
-  slider.innerHTML=all.map(p=>`<img src="${p}" onerror="this.src='https://via.placeholder.com/900x360/0b2a4a/ffffff?text=Put+${p}+here'">`).join('');
+  const all=[...MY_PHOTOS,...getStoredArray('rrt_extra_photos')];
+  photoGalleries=[
+    {slider:document.getElementById('slider'),dots:document.getElementById('dots')},
+    {slider:document.getElementById('sliderPreview'),dots:document.getElementById('dotsPreview')}
+  ];
+  photoGalleries.forEach((gallery,galleryIndex)=>{
+    if(!gallery.slider||!gallery.dots) return;
+    gallery.slider.innerHTML=all.map((photo,index)=>`<img src="${photo}" alt="Gallery photo ${index+1}" onerror="this.src='https://via.placeholder.com/900x360/0b2a4a/ffffff?text=Put+${photo}+here'">`).join('');
+    gallery.dots.innerHTML='';
+    all.forEach((_,index)=>{
+      const dot=document.createElement('span');
+      dot.className='dot';
+      dot.setAttribute('role','button');
+      dot.setAttribute('tabindex','0');
+      dot.setAttribute('aria-label','Show photo '+(index+1));
+      dot.onclick=()=>{setPhotoIndex(galleryIndex,index);updateSlider(galleryIndex);};
+      dot.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();dot.click();}};
+      gallery.dots.appendChild(dot);
+    });
+    updateSlider(galleryIndex);
+    if(gallery.slider.dataset.swipeReady!=='true'){
+      let touchStartX=0;
+      gallery.slider.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
+      gallery.slider.addEventListener('touchend',event=>{
+        const distance=event.changedTouches[0].screenX-touchStartX;
+        if(Math.abs(distance)>45) advancePhotoGallery(galleryIndex,distance<0?1:-1);
+      },{passive:true});
+      gallery.slider.dataset.swipeReady='true';
+    }
+  });
 }
-function buildDots(){ const d=document.getElementById('dots'); d.innerHTML=''; slider.querySelectorAll('img').forEach((_,i)=>{ const s=document.createElement('span'); s.className='dot'+(i===slideIdx?' active':''); s.onclick=()=>{ slideIdx=i; updateSlider(); }; d.appendChild(s); }); }
-function updateSlider(){ slider.style.transform=`translateX(-${slideIdx*100}%)`; buildDots(); }
-function nextSlide(){ if(!slider.querySelectorAll('img').length) return; slideIdx=(slideIdx+1)%slider.querySelectorAll('img').length; updateSlider(); }
-function prevSlide(){ if(!slider.querySelectorAll('img').length) return; slideIdx=(slideIdx-1+slider.querySelectorAll('img').length)%slider.querySelectorAll('img').length; updateSlider(); }
+function setPhotoIndex(galleryIndex,index){
+  if(galleryIndex===1) previewSlideIdx=index;
+  else slideIdx=index;
+}
+function updateSlider(galleryIndex){
+  if(galleryIndex===undefined) galleryIndex=0;
+  const gallery=photoGalleries[galleryIndex];
+  if(!gallery||!gallery.slider||!gallery.dots) return;
+  const index=galleryIndex===1?previewSlideIdx:slideIdx;
+  const images=gallery.slider.querySelectorAll('img');
+  if(!images.length) return;
+  gallery.slider.style.transform=`translateX(-${index*100}%)`;
+  gallery.dots.querySelectorAll('.dot').forEach((dot,dotIndex)=>{
+    dot.classList.toggle('active',dotIndex===index);
+    dot.setAttribute('aria-pressed',dotIndex===index?'true':'false');
+  });
+}
+function advancePhotoGallery(galleryIndex,direction){
+  const gallery=photoGalleries[galleryIndex];
+  if(!gallery||!gallery.slider) return;
+  const count=gallery.slider.querySelectorAll('img').length;
+  if(!count) return;
+  const current=galleryIndex===1?previewSlideIdx:slideIdx;
+  setPhotoIndex(galleryIndex,(current+direction+count)%count);
+  updateSlider(galleryIndex);
+}
+function nextSlide(){advancePhotoGallery(0,1);}
+function prevSlide(){advancePhotoGallery(0,-1);}
+function nextPreviewSlide(){advancePhotoGallery(1,1);}
+function prevPreviewSlide(){advancePhotoGallery(1,-1);}
 setInterval(nextSlide,4000);
-let touchStartX=0;
-slider.addEventListener('touchstart',event=>{
-  touchStartX=event.changedTouches[0].screenX;
-},{passive:true});
-slider.addEventListener('touchend',event=>{
-  const distance=event.changedTouches[0].screenX-touchStartX;
-  if(Math.abs(distance)>45){
-    distance<0?nextSlide():prevSlide();
-  }
-},{passive:true});
+setInterval(nextPreviewSlide,4000);
 function toggleDark(){ const isDark=document.body.classList.toggle('dark'); localStorage.setItem('rrt_dark_mode',isDark?'true':'false'); }
+function setupNavSections(){
+  const sections=['about','videos','work','contact'];
+  sections.forEach(id=>{
+    const section=document.getElementById(id);
+    const panel=document.getElementById('panel-'+id);
+    if(section&&panel) panel.appendChild(section);
+  });
+  const photoSection=document.getElementById('photos');
+  const photoPanel=document.getElementById('panel-photos');
+  if(photoSection&&photoPanel){
+    const preview=photoSection.cloneNode(true);
+    preview.id='photosPreviewSection';
+    preview.querySelector('#slider').id='sliderPreview';
+    preview.querySelector('#dots').id='dotsPreview';
+    preview.querySelector('.prev').onclick=prevPreviewSlide;
+    preview.querySelector('.next').onclick=nextPreviewSlide;
+    photoPanel.appendChild(preview);
+  }
+  document.querySelectorAll('.nav-dropdown').forEach(dropdown=>{
+    dropdown.addEventListener('pointerenter',()=>{
+      closeOtherNavSections(dropdown);
+      dropdown.querySelector('.nav-button').setAttribute('aria-expanded','true');
+    });
+    dropdown.addEventListener('pointerleave',()=>{
+      if(!dropdown.classList.contains('open')&&!dropdown.contains(document.activeElement)) dropdown.querySelector('.nav-button').setAttribute('aria-expanded','false');
+    });
+    dropdown.addEventListener('focusin',()=>{
+      closeOtherNavSections(dropdown);
+      dropdown.querySelector('.nav-button').setAttribute('aria-expanded','true');
+    });
+    dropdown.addEventListener('focusout',event=>{
+      if(!dropdown.contains(event.relatedTarget)&&!dropdown.classList.contains('open')) dropdown.querySelector('.nav-button').setAttribute('aria-expanded','false');
+    });
+  });
+}
+function closeOtherNavSections(activeDropdown){
+  document.querySelectorAll('.nav-dropdown').forEach(dropdown=>{
+    if(dropdown!==activeDropdown){
+      dropdown.classList.remove('open');
+      dropdown.querySelector('.nav-button').setAttribute('aria-expanded','false');
+    }
+  });
+}
+function openNavSection(id){
+  document.querySelectorAll('.nav-dropdown').forEach(dropdown=>{
+    const selected=dropdown.querySelector('.nav-button').getAttribute('aria-controls')==='panel-'+id;
+    dropdown.classList.toggle('open',selected);
+    dropdown.querySelector('.nav-button').setAttribute('aria-expanded',selected?'true':'false');
+  });
+}
+function toggleNavSection(id){
+  const dropdown=document.getElementById('panel-'+id).parentElement;
+  const shouldOpen=!dropdown.classList.contains('open');
+  closeOtherNavSections(dropdown);
+  dropdown.classList.remove('open');
+  dropdown.querySelector('.nav-button').setAttribute('aria-expanded','false');
+  if(shouldOpen){
+    dropdown.classList.add('open');
+    dropdown.querySelector('.nav-button').setAttribute('aria-expanded','true');
+  }else dropdown.querySelector('.nav-button').blur();
+}
 function openSide(){ document.getElementById('sideNav').classList.add('open'); document.getElementById('menuToggle').setAttribute('aria-expanded','true'); }
 function closeSide(){ document.getElementById('sideNav').classList.remove('open'); document.getElementById('menuToggle').setAttribute('aria-expanded','false'); }
 function getStoredArray(key){
@@ -459,8 +594,9 @@ function renderVideos(){
 function deleteVideo(i){ let v=getVideos(); v.splice(i,1); localStorage.setItem('rrt_videos',JSON.stringify(v)); renderVideos(); }
 function addPhoto(){
   const f=document.getElementById('photoInput').files[0]; if(!f) return alert('Choose photo first');
-  let reader=new FileReader(); reader.onload=e=>{ let p=getStoredArray('rrt_extra_photos'); p.push(e.target.result); localStorage.setItem('rrt_extra_photos',JSON.stringify(p)); buildPhotos(); slideIdx=MY_PHOTOS.length+p.length-1; updateSlider(); alert('Photo Added!'); }; reader.readAsDataURL(f);
+  let reader=new FileReader(); reader.onload=e=>{ let p=getStoredArray('rrt_extra_photos'); p.push(e.target.result); localStorage.setItem('rrt_extra_photos',JSON.stringify(p)); buildPhotos(); slideIdx=MY_PHOTOS.length+p.length-1; previewSlideIdx=slideIdx; updateSlider(0); updateSlider(1); alert('Photo Added!'); }; reader.readAsDataURL(f);
 }
+setupNavSections();
 buildPhotos(); updateSlider(); buildVideos();
 renderAnns(); renderFiles(); renderVideos(); updateCounts();
 if(requestedModal==='register'||requestedModal==='admin') finishIntro();
@@ -471,6 +607,10 @@ document.addEventListener('keydown',event=>{
     closeRegister();
     closeAdminLogin();
     closeAdmin();
+    document.querySelectorAll('.nav-dropdown').forEach(dropdown=>{
+      dropdown.classList.remove('open');
+      dropdown.querySelector('.nav-button').setAttribute('aria-expanded','false');
+    });
   }
 });
 </script>
