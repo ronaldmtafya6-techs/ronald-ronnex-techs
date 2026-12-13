@@ -183,7 +183,7 @@ header{color:#fff}
 <body class="intro-lock">
 
 <div id="splash">
-  <div id="introHi" class="typing" aria-label="Hello"></div>
+  <div id="introHi" class="typing" aria-label="Hi"></div>
   <h1 id="introMain" style="display:none"><span>WELCOME TO<br><br><br>RONALD RONNEX <span style="color:#00e5ff">TECHS</span></span></h1>
  <br>
  <br>
@@ -210,11 +210,6 @@ header{color:#fff}
   <button class="close" onclick="closeSide()">X</button>
   <h3>RONALD RONNEX <span style="color:#00e5ff">TECHS</span></h3>
   <a href="index.html" onclick="closeSide()">🏠 Home</a>
-  <a href="#about" onclick="openNavSection('about');closeSide();return false">REFRESH</a>
-  <a href="#photos" onclick="openNavSection('photos');closeSide();return false">Photos</a>
-  <a href="#videos" onclick="openNavSection('videos');closeSide();return false">🎬 Videos</a>
-  <a href="#work" onclick="openNavSection('work');closeSide();return false">💼 Work</a>
-  <a href="#contact" onclick="openNavSection('contact');closeSide();return false">📧 Contact</a>
   <a href="index.html?open=register" onclick="closeSide()">📝 Register / Start Project</a>
   <a href="index.html?open=admin" onclick="closeSide()">🔐 Admin Site</a>
   <p style="color:#aaa;font-size:12px;margin-top:20px"><br>Chitipa, Malawi</p>
@@ -326,7 +321,7 @@ if(localStorage.getItem('rrt_dark_mode')==='true') document.body.classList.add('
 let introDone=false;
 function finishIntro(){ if(introDone) return; introDone=true; document.getElementById('splash').style.display='none'; document.body.classList.remove('intro-lock'); startH1(); if(requestedModal==='register') openRegister(); else if(requestedModal==='admin') openAdminLogin(); }
 function typeIntroHello(){
-  const text="HELLO!";
+  const text="Hi";
   const intro=document.getElementById('introHi');
   let i=0;
   intro.textContent="";
