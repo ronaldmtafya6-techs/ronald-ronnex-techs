@@ -291,8 +291,9 @@ header{color:#fff}
 <g class="arrival-bag"><rect x="108" y="41" width="26" height="22" rx="4" fill="#0b2a4a" stroke="#00e5ff" stroke-width="2"/><path d="M115 41V36Q115 32 121 32Q127 32 127 36V41" fill="none" stroke="#00e5ff" stroke-width="2"/><path d="M118 51H124" stroke="#00e5ff" stroke-width="2" stroke-linecap="round"/></g></g>
 </svg></div>
 <div class="animated-form-content">
-<h2>🔐 Admin Login</h2><input type="password" id="adminPass" placeholder="Enter Admin Password (IT'S ONLY FOR RONALD THE ADMIN)">
+<h2>🔐 Admin Login</h2><input type="email" id="adminEmail" autocomplete="username" placeholder="Admin email"><input type="password" id="adminPass" autocomplete="current-password" placeholder="Admin password">
 <button class="btn btn-blue" style="width:100%" onclick="checkAdmin()">LOGIN⬅</button>
+<p id="adminLoginStatus" role="status" style="text-align:center;font-weight:800;color:#00a8cc"></p>
 <button class="btn" style="width:100%;background:#eee" onclick="closeAdminLogin()">Close</button>
 </div>
 </div></div>
@@ -300,6 +301,7 @@ header{color:#fff}
 <div class="modal" id="adminModal"><div class="modal-box" style="max-width:700px">
 <h2>Admin Dashboard - RONALD RONNEX</h2>
 <p><button class="btn btn-aqua" onclick="closeAdmin()">Logout / Close</button></p>
+<p id="adminDashboardStatus" role="status" style="text-align:center;font-weight:800;color:#00a8cc"></p>
 <div class="card"><h3> Dashboard</h3><p>Total Visitors: <b id="totalVisitors">0</b> | Pending: <b id="pendingCount">0</b> | Approved: <b id="approvedCount">0</b></p></div>
 <div class="card"><h3>⏳ Pending Visitors Waiting For Approval</h3><div id="pendingList"><p style="color:#888">No pending visitors yet.</p></div></div>
 <div class="card"><h3>✅ Approved Visitors</h3><div id="approvedList"><p style="color:#888">No approved yet.</p></div></div>
@@ -309,12 +311,18 @@ header{color:#fff}
 <div class="card"><h3>Add Photos Through Admin (Unlimited)</h3><input type="file" id="photoInput" accept="image/*"><button class="btn btn-aqua" onclick="addPhoto()">ADD PHOTO</button></div>
 </div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 
 let MY_PHOTOS = ["IMG_E3469.JPG", "IMG_E3474.JPG", "IMG_E3475.JPG", "IMG_2921.PNG", "IMG_E3476.JPG", "IMG_2027.PNG", "IMG_2028.JPG", "IMG_2029.JPG", "IMG_2030.JPG", "IMG_2031.JPG", "IMG_3478.JPG", "IMG_2068.PNG", "IMG_3155.PNG", "IMG_3442.PNG", "FOPY6903.PNG"];
 let MY_VIDEOS = ["RONALD.Mp4.MOV", "SRDI2536.MOV"];
 let MY_LOGO = "IMG_E3469.JPG";
-let ADMIN_PASSWORD = "RONALD RONNEX TECHS"; 
+// Use only the Supabase publishable/anon key here, never a service-role key.
+const SUPABASE_URL='https://wzkczqqpbfewytshngvr.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_Qj68F4ZHa9cqiUH-Wuspuw_8Fs4Gcym';
+const supabaseClient=window.supabase&&SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR_PROJECT_ID')&&SUPABASE_ANON_KEY!=='YOUR_SUPABASE_ANON_KEY'
+  ?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)
+  :null;
 const requestedModal=new URLSearchParams(window.location.search).get('open');
 if(localStorage.getItem('rrt_dark_mode')==='true') document.body.classList.add('dark');
 
@@ -511,8 +519,6 @@ function getStoredArray(key){
 function escapeHtml(value){
   return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
 }
-function getUsers(){ return getStoredArray('rrt_users'); }
-function saveUsers(u){ localStorage.setItem('rrt_users',JSON.stringify(u)); }
 function openAnimatedForm(modalId){
   const modal=document.getElementById(modalId), box=modal.querySelector('.animated-form-box');
   modal.classList.add('open');
@@ -527,35 +533,156 @@ function closeAnimatedForm(modalId){
 }
 function openRegister(){ openAnimatedForm('registerModal'); }
 function closeRegister(){ closeAnimatedForm('registerModal'); }
-function doRegister(){
+async function doRegister(){
   const name=document.getElementById('regName').value.trim(), phone=document.getElementById('regPhone').value.trim(), email=document.getElementById('regEmail').value.trim(), proj=document.getElementById('regProject').value, msg=document.getElementById('regMsg').value.trim();
-  if(!name||!email){ document.getElementById('regStatus').textContent='Please enter Name and Email'; return; }
-  let users=getUsers();
-  let found=users.find(u=>u.email.toLowerCase()===email.toLowerCase()||u.phone===phone);
-  if(found){ document.getElementById('regStatus').textContent='⚠️ ALREADY REGISTERED - '+found.name+' - Status: '+found.status.toUpperCase()+'. Please wait for approval.'; return; }
-  users.push({name,phone,email,project:proj,msg,status:'pending',date:new Date().toLocaleString()});
-  saveUsers(users);
-  document.getElementById('regStatus').textContent='✔ Registered! Please wait for RONALD RONNEX TECHS approval.';
-  renderAdmin(); updateCounts();
+  const status=document.getElementById('regStatus');
+  if(!name||!email){ status.textContent='Please enter your name and email.'; return; }
+  if(!supabaseClient){ status.textContent='Registration is not available yet. The site administrator needs to finish the secure setup.'; return; }
+  status.textContent='Sending your registration...';
+  try{
+    const {data,error}=await supabaseClient.rpc('submit_project_registration',{
+      p_name:name,
+      p_phone:phone,
+      p_email:email,
+      p_project:proj,
+      p_message:msg
+    });
+    if(error){
+      console.error('Registration submission failed.',error);
+      status.textContent='Could not submit your registration. Please try again later.';
+      return;
+    }
+    if(data==='duplicate'){
+      status.textContent='⚠️ This email or phone number is already registered. Please wait for approval.';
+      return;
+    }
+    if(data!=='submitted'){
+      console.error('Unexpected registration response.',data);
+      status.textContent='Could not confirm your registration. Please contact us by email.';
+      return;
+    }
+    status.textContent='✔ Registration received! Please wait for RONALD RONNEX TECHS approval.';
+  }catch(error){
+    console.error('Registration request could not reach the server.',error);
+    status.textContent='Could not connect to the registration service. Please try again later.';
+  }
 }
 function sendEmail(){ const n=document.getElementById('cName').value||'', e=document.getElementById('cEmail').value||'', m=document.getElementById('cMsg').value||''; window.location.href='mailto:ronaldmtafya6@gmail.com?subject=New Project from '+encodeURIComponent(n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\nMessage: '+m); }
-function openAdminLogin(){ openAnimatedForm('adminLoginModal'); }
-function closeAdminLogin(){ closeAnimatedForm('adminLoginModal'); }
-function checkAdmin(){ if(document.getElementById('adminPass').value===ADMIN_PASSWORD){ closeAdminLogin(); document.getElementById('adminModal').classList.add('open'); renderAdmin(); } else alert('Wrong Password are you the admin one last attempt otherwise your phone will be locked until you contact RONALD!'); }
-function closeAdmin(){ document.getElementById('adminModal').classList.remove('open'); }
+function openAdminLogin(){ document.getElementById('adminLoginStatus').textContent=''; openAnimatedForm('adminLoginModal'); }
+function closeAdminLogin(){ closeAnimatedForm('adminLoginModal'); document.getElementById('adminLoginStatus').textContent=''; }
+async function checkAdmin(){
+  const status=document.getElementById('adminLoginStatus');
+  const email=document.getElementById('adminEmail').value.trim();
+  const password=document.getElementById('adminPass').value;
+  if(!email||!password){ status.textContent='Enter your admin email and password.'; return; }
+  if(!supabaseClient){ status.textContent='Secure admin sign-in is not configured yet.'; return; }
+  status.textContent='Signing in...';
+  try{
+    const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error){
+      console.error('Admin sign-in failed.',error);
+      status.textContent='Sign-in failed. Check your email and password.';
+      return;
+    }
+    const {data:adminRecord,error:adminCheckError}=await supabaseClient
+      .from('site_admins')
+      .select('user_id')
+      .eq('user_id',data.user.id)
+      .maybeSingle();
+    if(adminCheckError){
+      console.error('Admin authorization check failed.',adminCheckError);
+      const {error:signOutError}=await supabaseClient.auth.signOut();
+      if(signOutError) console.error('Could not clear the unauthorized session.',signOutError);
+      status.textContent='Could not verify admin access. Check the Supabase setup.';
+      return;
+    }
+    if(!adminRecord){
+      const {error:signOutError}=await supabaseClient.auth.signOut();
+      if(signOutError) console.error('Could not clear the unauthorized session.',signOutError);
+      status.textContent='This account is not authorized as a site administrator.';
+      return;
+    }
+    closeAdminLogin();
+    document.getElementById('adminModal').classList.add('open');
+    await renderAdmin();
+  }catch(error){
+    console.error('Admin sign-in request failed.',error);
+    status.textContent='Could not connect to the sign-in service. Please try again.';
+  }
+}
+async function closeAdmin(){
+  if(supabaseClient){
+    try{
+      const {error}=await supabaseClient.auth.signOut();
+      if(error){
+        console.error('Admin sign-out failed.',error);
+        document.getElementById('adminDashboardStatus').textContent='Could not sign out. Please try again.';
+        return;
+      }
+    }catch(error){
+      console.error('Admin sign-out request failed.',error);
+      document.getElementById('adminDashboardStatus').textContent='Could not connect to sign out. Please try again.';
+      return;
+    }
+  }
+  document.getElementById('adminModal').classList.remove('open');
+}
 function getAnns(){ return getStoredArray('rrt_anns'); }
 function getFiles(){ return getStoredArray('rrt_files'); }
 function getVideos(){ return getStoredArray('rrt_videos'); }
-function updateCounts(){ let u=getUsers(); document.getElementById('totalVisitors').textContent=u.length; document.getElementById('pendingCount').textContent=u.filter(x=>x.status==='pending').length; document.getElementById('approvedCount').textContent=u.filter(x=>x.status==='approved').length; }
-function renderAdmin(){
-  let users=getUsers(); updateCounts();
-  let pend=users.filter(u=>u.status==='pending'); let appr=users.filter(u=>u.status==='approved');
-  document.getElementById('pendingList').innerHTML=pend.length?pend.map(u=>`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:6px 0"><b>${escapeHtml(u.name)}</b> - ${escapeHtml(u.email)} - ${escapeHtml(u.phone)}<br>Project: ${escapeHtml(u.project)} - ${escapeHtml(u.msg)}<br><button onclick="approveUser(${JSON.stringify(u.email).replace(/"/g,'&quot;')})">✅ APPROVE</button> <button onclick="rejectUser(${JSON.stringify(u.email).replace(/"/g,'&quot;')})">❌ REJECT</button></div>`).join(''):'<p>No pending visitors.</p>';
-  document.getElementById('approvedList').innerHTML=appr.length?appr.map(u=>`<div>✅ ${escapeHtml(u.name)} - ${escapeHtml(u.email)} - ${escapeHtml(u.project)}</div>`).join(''):'<p>No approved yet.</p>';
+function updateCounts(users){ document.getElementById('totalVisitors').textContent=users.length; document.getElementById('pendingCount').textContent=users.filter(x=>x.status==='pending').length; document.getElementById('approvedCount').textContent=users.filter(x=>x.status==='approved').length; }
+function setAdminDashboardStatus(message){ document.getElementById('adminDashboardStatus').textContent=message; }
+async function renderAdmin(){
+  if(!supabaseClient){ setAdminDashboardStatus('Secure backend is not configured yet.'); return; }
+  setAdminDashboardStatus('Loading registrations...');
+  try{
+    const {data:users,error}=await supabaseClient
+      .from('registrations')
+      .select('id,name,phone,email,project,message,status,created_at')
+      .order('created_at',{ascending:false});
+    if(error){
+      console.error('Could not load registrations.',error);
+      setAdminDashboardStatus('Could not load registrations. Check your admin access and database setup.');
+      return;
+    }
+    if(!Array.isArray(users)){
+      console.error('Registration query returned unexpected data.',users);
+      setAdminDashboardStatus('Registration service returned an unexpected response.');
+      return;
+    }
+    updateCounts(users);
+    const pending=users.filter(user=>user.status==='pending');
+    const approved=users.filter(user=>user.status==='approved');
+    document.getElementById('pendingList').innerHTML=pending.length?pending.map(user=>`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:6px 0"><b>${escapeHtml(user.name)}</b> - ${escapeHtml(user.email)} - ${escapeHtml(user.phone||'No phone')}<br>Project: ${escapeHtml(user.project)} - ${escapeHtml(user.message||'')}<br><button onclick="approveUser(${JSON.stringify(user.id).replace(/"/g,'&quot;')})">✅ APPROVE</button> <button onclick="rejectUser(${JSON.stringify(user.id).replace(/"/g,'&quot;')})">❌ REJECT</button></div>`).join(''):'<p style="color:#888">No pending visitors yet.</p>';
+    document.getElementById('approvedList').innerHTML=approved.length?approved.map(user=>`<div>✅ ${escapeHtml(user.name)} - ${escapeHtml(user.email)} - ${escapeHtml(user.project)}</div>`).join(''):'<p style="color:#888">No approved visitors yet.</p>';
+    setAdminDashboardStatus('');
+  }catch(error){
+    console.error('Registration list request failed.',error);
+    setAdminDashboardStatus('Could not connect to the registration service.');
+    return;
+  }
   renderAnns(); renderFiles(); renderVideos();
 }
-function approveUser(email){ let u=getUsers(); u=u.map(x=>x.email===email?{...x,status:'approved'}:x); saveUsers(u); renderAdmin(); alert('Approved '+email); }
-function rejectUser(email){ let u=getUsers(); u=u.filter(x=>x.email!==email); saveUsers(u); renderAdmin(); }
+async function approveUser(id){
+  try{
+    const {error}=await supabaseClient.from('registrations').update({status:'approved'}).eq('id',id);
+    if(error){ console.error('Could not approve registration.',error); setAdminDashboardStatus('Could not approve this registration.'); return; }
+    await renderAdmin();
+  }catch(error){
+    console.error('Approval request failed.',error);
+    setAdminDashboardStatus('Could not connect to approve this registration.');
+  }
+}
+async function rejectUser(id){
+  try{
+    const {error}=await supabaseClient.from('registrations').delete().eq('id',id);
+    if(error){ console.error('Could not remove registration.',error); setAdminDashboardStatus('Could not remove this registration.'); return; }
+    await renderAdmin();
+  }catch(error){
+    console.error('Registration removal request failed.',error);
+    setAdminDashboardStatus('Could not connect to remove this registration.');
+  }
+}
 function addAnnouncement(){ const t=document.getElementById('annTitle').value.trim(), txt=document.getElementById('annText').value.trim(); if(!t||!txt) return alert('Write title and text'); let a=getAnns(); a.unshift({title:t,text:txt,date:new Date().toLocaleString()}); localStorage.setItem('rrt_anns',JSON.stringify(a)); document.getElementById('annTitle').value=''; document.getElementById('annText').value=''; renderAnns(); alert('Announcement Posted!'); }
 function renderAnns(){ let a=getAnns(); let box=document.getElementById('announceList'); if(!a.length) return; box.innerHTML=`<div class="announce"><b>Welcome!</b><br>Welcome to RONALD RONNEX TECHS. Register to start a project.</div>`+a.map(x=>`<div class="announce"><b>${escapeHtml(x.title)}</b> <span style="font-size:11px;color:#888">${escapeHtml(x.date)}</span><br>${escapeHtml(x.text)}</div>`).join(''); }
 function addFile(){ const f=document.getElementById('fileInput').files[0]; const n=document.getElementById('fileName').value||(f?f.name:'File'); if(!f) return alert('Choose a file first'); let reader=new FileReader(); reader.onload=e=>{ let files=getFiles(); files.push({name:n,data:e.target.result}); localStorage.setItem('rrt_files',JSON.stringify(files)); renderFiles(); alert('File Added!'); }; reader.readAsDataURL(f); }
@@ -593,7 +720,7 @@ function addPhoto(){
 }
 setupNavSections();
 buildPhotos(); updateSlider(); buildVideos();
-renderAnns(); renderFiles(); renderVideos(); updateCounts();
+renderAnns(); renderFiles(); renderVideos();
 if(requestedModal==='register'||requestedModal==='admin') finishIntro();
 
 document.addEventListener('keydown',event=>{
